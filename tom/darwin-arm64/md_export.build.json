@@ -2,12 +2,12 @@
   "format": "tom-md-export-build",
   "formatVersion": 1,
   "platform": "darwin-arm64",
-  "builtAt": "2026-12-01T14:25:33.245Z",
+  "builtAt": "2026-12-01T15:33:50.184Z",
   "version": "0.2.0",
   "sourceHash": "6ed87dfe035acd67f1fbc03477da3b592b60c44c9a3ff8d6650a45acb1e3effd",
   "sourceFiles": 12,
   "aiBuild": {
-    "head": "c7520544c0680bbe4207062b2bbc26beecd0d9be",
+    "head": "583b5ff3e2eff7202625f499e3ff3d88418c2314",
     "dirty": false
   }
 }

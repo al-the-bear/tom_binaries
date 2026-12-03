@@ -1,0 +1,10 @@
+{
+  "format": "buildkit-output",
+  "formatVersion": 1,
+  "project": "tom_ai/secrets_manager/tom_secrets_import_cleaner",
+  "buildkit": "1.49.0",
+  "fingerprint": "078f97735552bd49a76f1be4428ccca4bdbd223a30e047b03033295e156bd1f3",
+  "builtAt": "2026-12-03T19:37:16.673086Z",
+  "size": 9267984,
+  "sha256": "2c6419d60f235ae5ebab43e29cb18e49ec177b82bd969bab0744b77041a7cd16"
+}

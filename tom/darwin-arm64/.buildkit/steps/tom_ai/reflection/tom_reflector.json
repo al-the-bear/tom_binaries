@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "a12dea221c57a8e448f9ef36897e55722de2987d482092eac227b2cd733596e1",
+    "fingerprint": "a3f92423f93f91d42bee409eee0b8d03a139d197b252b23b886344e2b3c2634e",
     "outputs": [
       "darwin-arm64/reflector",
       "darwin-arm64/reflection_analyzer"

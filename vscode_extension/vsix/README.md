@@ -1,26 +1,25 @@
 # Tom AI VS Code extension — the latest VSIX
 
-Download: <https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension.vsix>
+One VSIX per platform: take the one for the machine it is installed on. VS Code installs a VSIX only on the platform it was packed for (`vsce package --target`), and each carries only that platform's Dart binaries and build tools.
+
+| Platform | Download | Size | Dart binaries | Build tools |
+|---|---|---|---|---|
+| darwin-arm64 | [`tom-ai-extension-darwin-arm64.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension-darwin-arm64.vsix) | 119.2 MiB | tom_bs (2026-12-03T11:44:26.842Z from 59613527), tomspecs (2026-12-03T11:47:45.600Z from 7b59843121e5), md_export (2026-12-03T11:47:52.681Z) | buildkit, d4rtgen, reflectiongenerator, testkit, typst |
 
 Install it with VS Code's command line (or *Extensions: Install from VSIX…*):
 
 ```sh
-code --install-extension tom-ai-extension.vsix
+code --install-extension tom-ai-extension-<platform>.vsix
 ```
 
 | | |
 |---|---|
-| Built from | tom_vscode `857d03e89bd9712a028a69b71c5a74afad7d0396` |
-| Built at | 2026-11-11T18:54:15.583Z |
-| Size | 95.9 MiB |
-| Packed by | `create_currentbinaries_vsix.sh` |
+| Built from | tom_vscode `5961352750c1921935b028619731fa6cb2f06311` |
+| Built at | 2026-12-03T11:49:08.765Z |
+| Packed by | `create_macos_vsix.sh` |
 
-## Dart binaries carried
+## Also in the release
 
-| Platform | Binaries | Build stamps |
-|---|---|---|
-| darwin-arm64 | tom_bs, validate_codespecs, spec_checks | tom_bs: 2026-11-11T18:52:08.670Z from 857d03e; validate_codespecs: 2026-11-11T18:52:52.349Z from b6848658abd0; spec_checks: 2026-11-11T18:52:56.051Z from b6848658abd0 |
-| linux-x64 | tom_bs, validate_codespecs, spec_checks | tom_bs: 2026-11-11T17:58:06.023Z from 14e2a1b; validate_codespecs: 2026-11-11T17:59:10.693Z from b6848658abd0; spec_checks: 2026-11-11T17:59:15.258Z from b6848658abd0 |
-| win32-x64 | tom_bs, validate_codespecs, spec_checks | tom_bs: 2026-11-11T17:39:57.362Z from 14e2a1b; validate_codespecs: 2026-11-11T17:40:54.601Z from b6848658abd0; spec_checks: 2026-11-11T17:40:58.252Z from b6848658abd0 |
+- [`tom-ai-extension.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension.vsix) (95.9 MiB, updated 2026-11-11T18:54:23Z): an older single VSIX, no longer made — take the one for your platform above
 
 Provider SDKs (Anthropic, Agent SDK) are not in the VSIX: the extension installs them on request (Provider SDKs page).

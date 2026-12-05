@@ -2,12 +2,12 @@
   "format": "tom-bs-build",
   "formatVersion": 1,
   "platform": "win32-x64",
-  "builtAt": "2026-11-16T16:49:37.611Z",
-  "publishedAt": "2026-11-16T16:51:31.874Z",
+  "builtAt": "2026-12-05T16:12:26.291Z",
+  "publishedAt": "2026-12-05T16:14:42.260Z",
   "version": "1.0.0",
-  "build": 50,
-  "commit": "bfa14f4a",
-  "versionerTime": "2026-11-16T16:49:37.611901Z",
+  "build": 60,
+  "commit": "8cd78f80",
+  "versionerTime": "2026-12-05T16:12:26.291576Z",
   "dart": "3.13.7",
-  "bridgeSourceHash": "1f32862f7b89fe14f3a8e599cc9d7136e04d12ea142e1b58722aed3b9b2bc04c"
+  "bridgeSourceHash": "fd50a9f17a40e82ad1f1fc54ab3afbcab26e7b1b0ad635e5d5053376eeeabfca"
 }

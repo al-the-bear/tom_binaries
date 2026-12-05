@@ -1,0 +1,74 @@
+# Publish the Tom AI VS Code extension to the Visual Studio Marketplace.
+#
+# The extension is not built here: every create_*_vsix script of tom_vscode
+# (tom_ai/vscode/tom_vscode_extension) uploads one VSIX per platform into the
+# release `vscode-extension-v<version>` of this repository. When such a release
+# is published, this workflow downloads its VSIX files and publishes each with
+# `vsce publish --oidc --packagePath <file>`.
+#
+# Authentication is the Marketplace's trusted publishing (OIDC): no token is
+# stored. The publisher `peter-nicolai-alexis-kyaw` needs a policy on its
+# Trusted Publishing page (marketplace.visualstudio.com/manage):
+#   Repository owner: al-the-bear, Repository: tom_binaries,
+#   Workflow: tomai_publish.yml, Environment: (empty).
+#
+# Run it by hand for an existing release (Actions › tomai_publish › Run
+# workflow, the release tag as input), e.g. after creating the policy.
+name: tomai_publish
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "The release to publish, e.g. vscode-extension-v0.2.0"
+        required: true
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: tomai_publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    # Only the version releases of the extension (not vscode-extension-latest, not other assets of this repository).
+    if: >-
+      (github.event_name == 'release' && startsWith(github.event.release.tag_name, 'vscode-extension-v'))
+      || (github.event_name == 'workflow_dispatch' && startsWith(github.event.inputs.tag, 'vscode-extension-v'))
+    runs-on: ubuntu-latest
+    env:
+      TAG: ${{ github.event_name == 'release' && github.event.release.tag_name || github.event.inputs.tag }}
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      # No checkout: the repository holds the binaries of every platform (gigabytes); only the release's files are needed.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Download the VSIX files of the release
+        run: |
+          mkdir -p vsix
+          gh release download "$TAG" --repo "$GITHUB_REPOSITORY" --pattern 'tom-ai-extension-*.vsix' --dir vsix
+          ls -l vsix
+          count=$(ls vsix/*.vsix 2>/dev/null | wc -l)
+          if [ "$count" -eq 0 ]; then echo "::error::The release $TAG holds no tom-ai-extension-<platform>.vsix"; exit 1; fi
+
+      - name: Check the version matches the tag
+        run: |
+          want="${TAG#vscode-extension-v}"
+          for f in vsix/*.vsix; do
+            got=$(unzip -p "$f" extension/package.json | node -e 'let s="";process.stdin.on("data",d=>s+=d).on("end",()=>console.log(JSON.parse(s).version))')
+            if [ "$got" != "$want" ]; then echo "::error::$f is version $got, the tag says $want"; exit 1; fi
+          done
+
+      # One call per platform VSIX: each call exchanges its own OIDC token (a token is exchanged only once).
+      - name: Publish to the Visual Studio Marketplace (trusted publishing)
+        run: |
+          for f in vsix/*.vsix; do
+            echo "Publishing $f"
+            npx --yes @vscode/vsce@^4.1.1 publish --oidc --packagePath "$f"
+          done

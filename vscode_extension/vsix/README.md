@@ -4,7 +4,9 @@ One VSIX per platform: take the one for the machine it is installed on. VS Code 
 
 | Platform | Download | Size | Dart binaries | Build tools |
 |---|---|---|---|---|
-| darwin-arm64 | [`tom-ai-extension-darwin-arm64.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension-darwin-arm64.vsix) | 119.2 MiB | tom_bs (2026-12-03T11:44:26.842Z from 59613527), tomspecs (2026-12-03T11:47:45.600Z from 7b59843121e5), md_export (2026-12-03T11:47:52.681Z) | buildkit, d4rtgen, reflectiongenerator, testkit, typst |
+| win32-x64 | [`tom-ai-extension-win32-x64.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension-win32-x64.vsix) | 121.0 MiB | tom_bs (2026-12-05T16:12:26.291Z from 8cd78f80), tomspecs (2026-12-05T16:14:28.664Z from 869fc63c3ef2), md_export (2026-12-05T16:14:39.821Z) | buildkit, d4rtgen, reflectiongenerator, testkit, typst |
+| linux-x64 | [`tom-ai-extension-linux-x64.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension-linux-x64.vsix) | 123.0 MiB | tom_bs (2026-12-05T15:39:35.393Z from 8cd78f80), tomspecs (2026-12-05T15:41:12.502Z from 869fc63c3ef2), md_export (2026-12-05T15:41:21.559Z) | buildkit, d4rtgen, reflectiongenerator, testkit, typst |
+| darwin-arm64 | [`tom-ai-extension-darwin-arm64.vsix`](https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-latest/tom-ai-extension-darwin-arm64.vsix) | 120.7 MiB | tom_bs (2026-12-05T10:27:09.765Z from 8cd78f80), tomspecs (2026-12-05T10:28:45.882Z from 869fc63c3ef2), md_export (2026-12-05T10:28:52.028Z) | buildkit, d4rtgen, reflectiongenerator, testkit, typst |
 
 Install it with VS Code's command line (or *Extensions: Install from VSIX…*):
 
@@ -14,9 +16,9 @@ code --install-extension tom-ai-extension-<platform>.vsix
 
 | | |
 |---|---|
-| Built from | tom_vscode `5961352750c1921935b028619731fa6cb2f06311` |
-| Built at | 2026-12-03T11:49:08.765Z |
-| Packed by | `create_macos_vsix.sh` |
+| Built from | tom_vscode `04d4237eb949a3db033d710e6bbab7b8cd90a166` |
+| Built at | 2026-12-05T16:21:40.380Z |
+| Packed by | `create_all_vsix.sh` |
 
 ## Also in the release
 

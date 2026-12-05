@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tom AI VS Code Extension Release Download Page</title>
+  <style>
+    :root { color-scheme: light dark; --accent: #0b6bcb; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; max-width: 960px; margin: 2rem auto; padding: 0 1rem; line-height: 1.5; }
+    h1 { font-size: 1.6rem; margin-bottom: .2rem; }
+    .lead { color: GrayText; margin-top: 0; }
+    .buttons { display: flex; flex-wrap: wrap; gap: .75rem; margin: 1rem 0 2rem; }
+    .button { display: flex; flex-direction: column; padding: .6rem 1rem; border-radius: 6px; background: var(--accent); color: #fff; text-decoration: none; font-weight: 600; }
+    .button span { font-weight: 400; font-size: .8rem; opacity: .85; }
+    table { border-collapse: collapse; width: 100%; }
+    th, td { text-align: left; padding: .45rem .6rem; border-bottom: 1px solid color-mix(in srgb, GrayText 35%, transparent); vertical-align: top; }
+    tr.latest { background: color-mix(in srgb, var(--accent) 10%, transparent); }
+    .badge { font-size: .7rem; background: var(--accent); color: #fff; border-radius: 4px; padding: 0 .35rem; margin-left: .3rem; }
+    .size { font-size: .8rem; color: GrayText; }
+    code { font-size: .9em; }
+  </style>
+</head>
+<body>
+  <h1>Tom AI VS Code Extension Release Download Page</h1>
+  <p class="lead">The Tom AI extension for Visual Studio Code — one VSIX per platform and version.</p>
+  <h2>Latest: 0.2.0</h2>
+  <div class="buttons">
+      <a class="button" href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-darwin-arm64.vsix" download>macOS (Apple Silicon)<span>tom-ai-extension-darwin-arm64.vsix · 120.7 MiB</span></a>
+      <a class="button" href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-linux-x64.vsix" download>Linux (x64)<span>tom-ai-extension-linux-x64.vsix · 123.0 MiB</span></a>
+      <a class="button" href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-win32-x64.vsix" download>Windows (x64)<span>tom-ai-extension-win32-x64.vsix · 121.0 MiB</span></a>
+  </div>
+  <h2>Installing</h2>
+  <ul>
+    <li>In VS Code: open the Extensions view, its <code>…</code> menu, <strong>Install from VSIX…</strong>, and pick the file — or <code>code --install-extension tom-ai-extension-&lt;platform&gt;.vsix</code>.</li>
+    <li>An installed Tom AI extension is replaced (an older or a newer version alike); VS Code then asks to reload.</li>
+    <li>Each VSIX is for one platform: take the one of the machine it is installed on.</li>
+    <li>The provider SDKs (Anthropic, Claude Agent SDK) are not in the VSIX: the extension installs them on request (its Provider SDKs page).</li>
+  </ul>
+  <h2>All versions</h2>
+  <table>
+    <thead>
+      <tr><th scope="col">Version</th><th scope="col">Released</th><th scope="col">macOS (Apple Silicon)</th><th scope="col">Linux (x64)</th><th scope="col">Windows (x64)</th></tr>
+    </thead>
+    <tbody>
+      <tr class="latest">
+        <th scope="row">0.2.0 <span class="badge">latest</span></th>
+        <td>2026-12-05</td>
+        <td><a href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-darwin-arm64.vsix" download>macOS (Apple Silicon)</a><br><span class="size">120.7 MiB</span></td>
+        <td><a href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-linux-x64.vsix" download>Linux (x64)</a><br><span class="size">123.0 MiB</span></td>
+        <td><a href="https://github.com/al-the-bear/tom_binaries/releases/download/vscode-extension-v0.2.0/tom-ai-extension-win32-x64.vsix" download>Windows (x64)</a><br><span class="size">121.0 MiB</span></td>
+      </tr>
+    </tbody>
+  </table>
+  <p class="size">Every version is a GitHub release of <a href="https://github.com/al-the-bear/tom_binaries/releases">al-the-bear/tom_binaries</a> (<code>vscode-extension-v&lt;version&gt;</code>).</p>
+</body>
+</html>

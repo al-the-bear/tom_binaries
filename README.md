@@ -4,7 +4,7 @@ Latest version: `dev`
 
 ## Structure
 
-```
+```text
 tom/
 ├── darwin-arm64/    # macOS Apple Silicon
 ├── darwin-x64/      # macOS Intel
@@ -86,7 +86,7 @@ binaries are shipped here under `sqlite_vec/`, in the platform-tuple folders the
 `SqliteVecBinaryResolver` expects (`MemoryConfig.sqliteVec.binariesRoot` points
 at this `sqlite_vec/` directory):
 
-```
+```text
 sqlite_vec/
 ├── darwin-arm64/vec0.dylib   # macOS Apple Silicon
 ├── darwin-x64/vec0.dylib     # macOS Intel
@@ -105,7 +105,7 @@ The upstream licence texts (MIT or Apache-2.0, at the user's choice) are in
 The PDF editor of the office/PDF prototype (Tom Forge) loads PDFium over FFI
 from here:
 
-```
+```text
 pdfium/
 └── darwin-arm64/
     ├── libpdfium.dylib        # ad-hoc signed (codesign -s -) when taken in

@@ -58,6 +58,15 @@ The office editors' LibreOfficeKit helper (from
 | `tom_office_host` | the helper the office editor starts, one per document (protocol 1 on stdin and stdout); ad-hoc signed |
 | `libtom_office_host_lok.dylib` | its C trampoline, loaded from beside the executable; ad-hoc signed |
 
+## Schemas
+
+`schemas/` holds the JSON schemas the Tom tools check documents against, each
+at a URL reachable from anywhere: `schemas/<id>/<version>/<id>.schema.json`,
+whose `$id` is its own raw GitHub URL. A published version is never rewritten;
+the release of the package that owns a schema publishes it with
+`schemas/publish_schema.py`. The layout, the `$id` and version rules and the
+table of every schema are in [`schemas/README.md`](schemas/README.md).
+
 ## The VS Code extension as a download
 
 The latest VSIX of the extension is not committed here (GitHub refuses files

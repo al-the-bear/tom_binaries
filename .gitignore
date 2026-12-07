@@ -38,3 +38,6 @@ tom/*/dart_editor_bundler.buildkit.json
 tom/*/*.old
 tom/*/*.old.*
 tom/*/*.new
+
+# Bytecode of the schemas publish step and its tests.
+schemas/__pycache__/

@@ -79,7 +79,7 @@ Its tests run with `python3 schemas/test_publish_schema.py`; they need
 | `change-report` | `tom_specs_clitool` | brought by its owner's release | published with its owner's release |
 | `dependency-change` | `tom_specs_model` | brought by its owner's release | published with its owner's release |
 | `process-flow` | `tom_vscode_extension` | brought by its owner's release | published with its owner's release |
-| `todo` | `tom_todo_model` | `_ai/schemas/yaml/todo.schema.json` | published with its owner's release |
+| `todo` | `tom_todo_model` | `_ai/schemas/yaml/todo.schema.json` | [1.0](todo/1.0/todo.schema.json) |
 <!-- schemas-table:end -->
 
 - **`change-report`**: a review round's change report and a release's change

@@ -1,8 +1,9 @@
 {
   "compiler": {
-    "fingerprint": "8b57fcfbf7766304989f5bab48924d464e8ef18be922dbf131e1ad7d0a224eca",
+    "fingerprint": "d63674fd2c18f150d84619809aa78398f309330c28776fdb60254acb1c00b389",
     "outputs": [
-      "darwin-arm64/astgen"
+      "darwin-arm64/astgen",
+      "linux-x64/astgen"
     ]
   }
 }

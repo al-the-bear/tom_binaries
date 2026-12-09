@@ -1,0 +1,71 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/clarification-worklist/1.0/clarification-worklist.schema.json",
+  "title": "Clarification worklist",
+  "description": "The embedded YAML section `WORKLIST` of a clarification worklist (DocSpecs `clarification-worklist/1.0`, media type `application/vnd.tom.tomspecs.clarification-worklist+yaml`, written by `tomspecs :spec-major-baseline --clarifications`): per item that holds clarifications, its main text, each clarification with its origin, values and mapped tests, and the clarifications that overlap. The spec author sets each clarification's `decision` (`fold`, or `kept` with a `reason`); `tomspecs :spec-major-baseline --check-clarifications` reads it back. Owner: tom_specs_clitool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "changeItem", "items"],
+  "properties": {
+    "format": { "const": "clarification-worklist" },
+    "formatVersion": { "const": 1 },
+    "changeItem": {
+      "type": ["string", "null"],
+      "description": "The change item of the major the merge is written under, with change marks in its first update round."
+    },
+    "items": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/item" }
+    }
+  },
+  "$defs": {
+    "values": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["document", "path", "sectionId", "headline", "mainText", "clarifications", "overlaps"],
+      "properties": {
+        "document": { "type": "string", "minLength": 1, "description": "The document's file name." },
+        "path": { "type": "string", "minLength": 1 },
+        "sectionId": { "type": "string", "minLength": 1 },
+        "headline": { "type": ["string", "null"] },
+        "mainText": {
+          "$ref": "#/$defs/values",
+          "description": "The item's own values when the worklist was written; the check compares them to tell a rewritten main text."
+        },
+        "clarifications": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "$ref": "#/$defs/clarification" }
+        },
+        "overlaps": {
+          "type": "array",
+          "description": "Groups of clarifications of the item with the same `when`, by section id.",
+          "items": {
+            "type": "array",
+            "minItems": 2,
+            "items": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "clarification": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["sectionId", "path", "kind", "origin", "fields", "tests", "decision", "reason"],
+      "properties": {
+        "sectionId": { "type": "string", "minLength": 1 },
+        "path": { "type": "string", "minLength": 1 },
+        "kind": { "type": "string", "minLength": 1, "description": "criterion, example, else its list's stem." },
+        "origin": { "type": "string", "minLength": 1, "description": "`<version>:CHI-ITEM-<n>`." },
+        "fields": { "$ref": "#/$defs/values" },
+        "tests": { "type": "array", "items": { "type": "string", "minLength": 1 } },
+        "decision": { "enum": ["fold", "kept"] },
+        "reason": { "type": "string", "description": "Why it is kept; required by the check with `kept`." }
+      }
+    }
+  }
+}

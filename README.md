@@ -41,14 +41,16 @@ which binaries are older than the sources. See
 `tom_ai/vscode/tom_vscode_extension/README.md` § Private distribution.
 
 The Tom Secrets Manager (from `app_secrets_manager/tom_secrets_build`'s
-`ci.sh :release` of the platform's host; macOS so far, Linux and Windows to
-follow):
+`:release` on the platform's host; darwin-arm64, linux-x64 and win32-x64):
 
 | Path | What |
 | ---- | ---- |
-| `tom_secrets_manager/` | the tools for a server: `bin/tsm`, `bin/tom_secrets_service`, `lib/` (tom_pqc's native library, which the service loads), `LICENSE`, `THIRD_PARTY.md`, `licenses/` |
-| `tsm` | a link to `tom_secrets_manager/bin/tsm`, so `tsm` is on the PATH and still finds the service beside its real path |
-| `Tom Secrets Manager.app` | the desktop app (darwin-arm64, ad-hoc signed), `tsm` and the service inside it (`Contents/Resources/tsm`) |
+| `tom_secrets_manager/` | the tools for a server: `bin/tsm`, `bin/tom_secrets_service`, `bin/tsm-browser-host`, on Windows `bin/tom-secrets-service-host.exe` (the system install's service host), `lib/` (tom_pqc's native library, which the service loads), `LICENSE`, `THIRD_PARTY.md`, `licenses/` |
+| `tsm` | darwin-arm64, linux-x64: a link to `tom_secrets_manager/bin/tsm`, so `tsm` is on the PATH and still finds the service beside its real path |
+| `tsm.cmd`, `tsm` | win32-x64: `tsm.cmd` (cmd, PowerShell) and `tsm` (Git Bash) start `tom_secrets_manager\bin\tsm.exe` by its path, so it finds the service beside it |
+| `Tom Secrets Manager.app` | darwin-arm64: the desktop app, signed with the team's Developer ID and notarised, with the AutoFill provider and the Safari extension; `tsm` and the service inside it (`Contents/Resources/tsm`) |
+| `tom_secrets_app/` | linux-x64: the desktop app's bundle (`tom_secrets_app`), `tsm` and the service in its `tsm/` folder |
+| `Tom Secrets Manager/` | win32-x64: the desktop app's folder (`tom_secrets_app.exe`), `tsm`, the service and the passkey plugin in its `tsm\` folder; the Windows package (MSIX) and the Store's are released separately |
 
 The office editors' LibreOfficeKit helper (from
 `tom_ai/modules/tom_office_host`'s `buildkit :compiler`; darwin-arm64):

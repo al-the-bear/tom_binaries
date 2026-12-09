@@ -1,0 +1,3 @@
+#!/bin/sh
+# tsm in Git Bash: the real tsm.exe, which finds the service beside it.
+exec "$(dirname "$0")/tom_secrets_manager/bin/tsm.exe" "$@"

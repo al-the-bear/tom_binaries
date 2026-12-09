@@ -13,7 +13,7 @@
 	<key>CFBundleIconName</key>
 	<string>AppIcon</string>
 	<key>CFBundleIdentifier</key>
-	<string>com.althebear.tomSecretsApp</string>
+	<string>de.kyaw.tomSecretsApp</string>
 	<key>CFBundleInfoDictionaryVersion</key>
 	<string>6.0</string>
 	<key>CFBundleName</key>
@@ -21,13 +21,13 @@
 	<key>CFBundlePackageType</key>
 	<string>APPL</string>
 	<key>CFBundleShortVersionString</key>
-	<string>0.1.0</string>
+	<string>0.1.36</string>
 	<key>CFBundleSupportedPlatforms</key>
 	<array>
 		<string>MacOSX</string>
 	</array>
 	<key>CFBundleVersion</key>
-	<string>0.1.0</string>
+	<string>0.1.36</string>
 	<key>DTCompiler</key>
 	<string>com.apple.compilers.llvm.clang.1_0</string>
 	<key>DTPlatformBuild</key>
@@ -58,5 +58,11 @@
 	<string>MainMenu</string>
 	<key>NSPrincipalClass</key>
 	<string>NSApplication</string>
+	<key>TSMAppGroup</key>
+	<string>group.de.kyaw.tomSecretsApp</string>
+	<key>TSMAutofillAppGroup</key>
+	<string>group.de.kyaw.tomSecretsApp</string>
+	<key>TSMAutofillKeychainGroup</key>
+	<string>76GL2352WM.tom.secrets.autofill</string>
 </dict>
 </plist>

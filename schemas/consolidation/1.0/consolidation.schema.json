@@ -1,0 +1,348 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/consolidation/1.0/consolidation.schema.json",
+  "title": "Consolidation",
+  "description": "The embedded YAML section `RESULT` of a consolidation report (DocSpecs `consolidation/1.0`, media type `application/vnd.tom.tomspecs.consolidation+yaml`, written by `tomspecs :spec-consolidate`): what the released releases of a major delivered, read from their release documents' delivery records. Owner: tom_specs_clitool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "product",
+    "major",
+    "releases",
+    "leftOut",
+    "features",
+    "requirements",
+    "stages",
+    "items",
+    "notDelivered",
+    "openDependencyChanges",
+    "findings"
+  ],
+  "properties": {
+    "product": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "major": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "releases": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The released releases consolidated, in version order."
+    },
+    "leftOut": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "minLength": 1
+      },
+      "description": "The release documents left out, not released."
+    },
+    "features": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "requirements": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "stages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/entry"
+      }
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/item"
+      }
+    },
+    "notDelivered": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "items",
+        "switchedOff",
+        "stages"
+      ],
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "item",
+              "title",
+              "status",
+              "recorded"
+            ],
+            "properties": {
+              "item": {
+                "type": "string"
+              },
+              "title": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "status": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "recorded": {
+                "type": "boolean"
+              }
+            }
+          }
+        },
+        "switchedOff": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "feature",
+              "release",
+              "dependency"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "release": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "dependency": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              }
+            }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "openDependencyChanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "release",
+          "id",
+          "title",
+          "status",
+          "provider"
+        ],
+        "properties": {
+          "release": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "id": {
+            "type": "string"
+          },
+          "title": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "status": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "provider": {
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        }
+      }
+    },
+    "findings": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/finding"
+      }
+    }
+  },
+  "$defs": {
+    "entry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "deliveredBy",
+        "deliveredIn",
+        "switchedOffIn",
+        "planned"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "deliveredBy": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "deliveredIn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "switchedOffIn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "planned": {
+          "type": "boolean"
+        }
+      }
+    },
+    "item": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "item",
+        "release",
+        "title",
+        "status",
+        "replaces",
+        "delivered",
+        "deliveredIn",
+        "lines",
+        "replayedBy"
+      ],
+      "properties": {
+        "item": {
+          "type": "string",
+          "pattern": "^[^:]+:CHI-ITEM-[0-9]+$"
+        },
+        "release": {
+          "type": "string"
+        },
+        "title": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "status": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "replaces": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "delivered": {
+          "type": "boolean"
+        },
+        "deliveredIn": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "lines": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        },
+        "replayedBy": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "code",
+        "release",
+        "document",
+        "concerns",
+        "message"
+      ],
+      "properties": {
+        "code": {
+          "enum": [
+            "deliveredWithoutRelease",
+            "deliveredTwice",
+            "notReleased",
+            "baseMissing"
+          ]
+        },
+        "release": {
+          "type": "string"
+        },
+        "document": {
+          "type": "string"
+        },
+        "concerns": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "message": {
+          "type": "string"
+        }
+      }
+    }
+  }
+}

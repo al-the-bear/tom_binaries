@@ -1,0 +1,194 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/change-report/1.0/change-report.schema.json",
+  "title": "Change report",
+  "description": "The embedded YAML section `CHANGES` of a change report (DocSpecs `change-report/1.0`, media type `application/vnd.tom.tomspecs.change-report+yaml`): every change of a review round (`kind: round`, written by `tomspecs :spec-round-end`) or of a release against its base (`kind: base-to-release`), one entry per changed value, item or list order, with its change items and its attribution. Owner: tom_specs_clitool (tom_specs_model/doc/tom_specs_change_report.md).",
+  "type": "object",
+  "required": ["kind", "product", "version", "documents", "summary", "changes"],
+  "additionalProperties": false,
+  "properties": {
+    "kind": {
+      "enum": ["round", "base-to-release"],
+      "description": "What the report compares: the documents at a review round's start commit with their state at its end (`round`), or a base release's folder with the released folder (`base-to-release`)."
+    },
+    "product": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The product of the release (`tom_uam`)."
+    },
+    "version": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The release's version (`1.2.0`)."
+    },
+    "round": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The review round (`round-2`); required with `kind: round`."
+    },
+    "step": {
+      "type": ["string", "null"],
+      "description": "The review's step folder, or null."
+    },
+    "fromCommit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The commit the round started at (the documents compared from); required with `kind: round`."
+    },
+    "toCommit": {
+      "type": "string",
+      "minLength": 1,
+      "description": "The commit the round ended at (`HEAD` when the report was written; the documents compared to are the working tree at that commit); required with `kind: round`. The next round starts there."
+    },
+    "base": {
+      "type": "string",
+      "minLength": 1,
+      "description": "With `kind: base-to-release`: the base release's version."
+    },
+    "documents": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 },
+      "description": "The documents compared, by name (a fragmented document by its first fragment's file name)."
+    },
+    "summary": {
+      "type": "object",
+      "required": ["changes", "sections", "unattributed"],
+      "additionalProperties": false,
+      "properties": {
+        "changes": { "type": "integer", "minimum": 0 },
+        "sections": { "type": "integer", "minimum": 0 },
+        "unattributed": { "type": "integer", "minimum": 0 }
+      },
+      "description": "How many changes, changed sections and unattributed changes the report holds."
+    },
+    "changes": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/change" },
+      "description": "Every change, document by document."
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "required": ["kind"],
+        "properties": { "kind": { "const": "round" } }
+      },
+      "then": { "required": ["round", "fromCommit", "toCommit"] }
+    }
+  ],
+  "$defs": {
+    "change": {
+      "type": "object",
+      "description": "One change: a value, an item or a list order of one document.",
+      "required": [
+        "document",
+        "path",
+        "fromPath",
+        "section",
+        "chain",
+        "kind",
+        "what",
+        "field",
+        "sectionId",
+        "changeItems",
+        "unattributed",
+        "old",
+        "new"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "document": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The document."
+        },
+        "path": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The value's path (an item's, a list's for an order) as the document holds it now; as it held it for a removal."
+        },
+        "fromPath": {
+          "type": ["string", "null"],
+          "description": "The same place's path at the start, null when added."
+        },
+        "section": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The path of the section the change belongs to: the section whose heading change ids record it."
+        },
+        "chain": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The section's section-id chain (`SBP > REQS > FRE-REQU-LST > FRE-REQU-1`)."
+        },
+        "kind": { "enum": ["added", "removed", "changed"] },
+        "what": {
+          "enum": [
+            "content",
+            "formField",
+            "headline",
+            "codeSpec",
+            "units",
+            "item",
+            "itemId",
+            "order"
+          ],
+          "description": "A content value, a form field, a headline, a section's codeSpec or units, a list item added or removed, an item's section id, or the order of a list's items."
+        },
+        "field": {
+          "type": ["string", "null"],
+          "description": "A form field's name; `@headline`, `@codeSpec`, `@units`; else null."
+        },
+        "sectionId": {
+          "type": ["string", "null"],
+          "description": "An item's section id (for `item` and `itemId`), else null."
+        },
+        "changeItems": {
+          "type": "array",
+          "items": { "type": "string", "minLength": 1 },
+          "description": "The change items the change serves (`CHI-ITEM-3`, `1.0.1:CHI-ITEM-4`): its release change marks' tokens, or the heading change ids of its section for a change no mark carries."
+        },
+        "unattributed": {
+          "type": "boolean",
+          "description": "Whether the change was made without a mark (a hand edit): the gate lists it as a finding."
+        },
+        "old": {
+          "type": ["string", "null"],
+          "description": "The text before, as written (null when added; for `itemId` the old id, for `order` the old order of the section ids, comma-joined)."
+        },
+        "new": {
+          "type": ["string", "null"],
+          "description": "The text after, as written, with its marks (null when removed)."
+        },
+        "embedded": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/embeddedChange" },
+          "description": "For an embedded value: its changes as data, by entry."
+        }
+      }
+    },
+    "embeddedChange": {
+      "type": "object",
+      "description": "One change of an embedded value: an entry added or removed whole, or one place of an entry changed, added or removed.",
+      "required": ["kind", "key", "address", "pointer", "old", "new"],
+      "additionalProperties": false,
+      "properties": {
+        "kind": { "enum": ["added", "removed", "changed"] },
+        "key": {
+          "type": ["string", "null"],
+          "description": "The entry's item-key value (`DEP-2`), null for a value that is no keyed list."
+        },
+        "address": {
+          "type": ["string", "null"],
+          "description": "The entry's address `<SECTION-ID>#<key>` (`DEPCH#DEP-2`), null without a key."
+        },
+        "pointer": {
+          "type": "string",
+          "description": "The JSON Pointer of the place inside the entry (or the value); empty for the whole entry."
+        },
+        "old": { "description": "The value before (any JSON value), null when added." },
+        "new": { "description": "The value after (any JSON value), null when removed." }
+      }
+    }
+  }
+}

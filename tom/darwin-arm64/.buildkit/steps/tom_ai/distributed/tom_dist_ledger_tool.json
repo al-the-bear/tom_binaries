@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "bfe747be6dd9d9fd7ebf88428780eacd4569dca3c6cade316a5b596af00950ef",
+    "fingerprint": "52446370aca0f94ca8fc2adaa962ce7632a629a06558d20b41c3f450fa278468",
     "outputs": [
       "darwin-arm64/ledger_server"
     ]

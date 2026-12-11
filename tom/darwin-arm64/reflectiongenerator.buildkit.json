@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/reflection/tom_reflection_generator",
   "buildkit": "1.55.2",
-  "fingerprint": "7260354db1df53876e2146b7761d072ca4f8840de1e89b49f3a01b44ab941a65",
-  "builtAt": "2026-12-11T16:14:41.635187Z",
-  "size": 21221456,
-  "sha256": "142f7a5f9810a5e0c50c55edc437a7585f67c872a08a5e91882b820f8cac5288"
+  "fingerprint": "71fd5e5c2ab77422b8d311365af4346a2fe4c133954cbe7ba57659f806e4de95",
+  "builtAt": "2026-12-11T19:16:21.473807Z",
+  "size": 20362832,
+  "sha256": "929119882bf7faf490e263b1512aac8c5269d99462aa93a76d6fb6c421f864c6"
 }

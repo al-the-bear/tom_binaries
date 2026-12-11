@@ -2,12 +2,12 @@
   "format": "tom-md-export-build",
   "formatVersion": 1,
   "platform": "win32-x64",
-  "builtAt": "2026-12-05T16:14:39.821Z",
+  "builtAt": "2026-12-11T13:10:20.667Z",
   "version": "0.2.0",
   "sourceHash": "6ed87dfe035acd67f1fbc03477da3b592b60c44c9a3ff8d6650a45acb1e3effd",
   "sourceFiles": 12,
   "aiBuild": {
-    "head": "869fc63c3ef2193ad407a7bd1d2864b186048a59",
+    "head": "f2308b745d07b8e127b1bae388bf1880bd92ed00",
     "dirty": false
   }
 }

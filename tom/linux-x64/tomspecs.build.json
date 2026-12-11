@@ -2,11 +2,11 @@
   "format": "validate-codespecs-build",
   "formatVersion": 1,
   "platform": "linux-x64",
-  "builtAt": "2026-12-05T15:41:12.502Z",
-  "sourceHash": "b66c94d2eb7030a7c5a77b1b5cd55611a5b7bc51fb8013da6724608df7b2f159",
-  "sourceFiles": 346,
+  "builtAt": "2026-12-11T13:08:51.568Z",
+  "sourceHash": "d50f1dcf484739f5a41fd9ad6479cf78eadb9eaabb3e06d740f58c526ddf2707",
+  "sourceFiles": 431,
   "clitool": {
-    "head": "869fc63c3ef2193ad407a7bd1d2864b186048a59",
+    "head": "f2308b745d07b8e127b1bae388bf1880bd92ed00",
     "dirty": false
   }
 }

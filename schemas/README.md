@@ -79,7 +79,7 @@ Its tests run with `python3 schemas/test_publish_schema.py`; they need
 | `change-report` | `tom_specs_clitool` | `tom_ai_build/tom_specs_clitool/schemas/change-report` | [1.0](change-report/1.0/change-report.schema.json) |
 | `clarification-worklist` | `tom_specs_clitool` | `tom_ai_build/tom_specs_clitool/schemas/clarification-worklist` | [1.0](clarification-worklist/1.0/clarification-worklist.schema.json) |
 | `consolidation` | tom_specs_clitool | tom_specs_clitool/schemas/consolidation/1.0 | [1.0](consolidation/1.0/consolidation.schema.json) |
-| `dependency-change` | `tom_specs_model` | `tom_ai_build/tom_specs_model/schemas/dependency-change` | [1.0](dependency-change/1.0/dependency-change.schema.json), [1.1](dependency-change/1.1/dependency-change.schema.json) |
+| `dependency-change` | `tom_specs_model` | `tom_ai_build/tom_specs_model/schemas/dependency-change` | [1.0](dependency-change/1.0/dependency-change.schema.json), [1.1](dependency-change/1.1/dependency-change.schema.json), [1.2](dependency-change/1.2/dependency-change.schema.json) |
 | `process-flow` | `tom_vscode_extension` | brought by its owner's release | published with its owner's release |
 | `todo` | `tom_todo_model` | `_ai/schemas/yaml/todo.schema.json` | [1.0](todo/1.0/todo.schema.json), [1.1](todo/1.1/todo.schema.json), [1.2](todo/1.2/todo.schema.json) |
 <!-- schemas-table:end -->

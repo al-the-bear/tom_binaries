@@ -118,15 +118,6 @@
               "status": {
                 "type": "string",
                 "description": "Its todo status."
-              },
-              "providerRelease": {
-                "type": "string",
-                "pattern": "^[a-z][a-z0-9_]*@v?\\d[A-Za-z0-9._+-]*$",
-                "description": "For a candidate a TomSpecs provider took: the provider's release that took it, `<product>@<version>`, read from the record's `change_item`; written by the dependency update."
-              },
-              "providerReleaseStatus": {
-                "enum": ["planned", "inWork", "released", "withdrawn"],
-                "description": "That release's status in the provider's `PRM` (`ReleaseStatus`); written by the dependency update."
               }
             }
           }
@@ -139,6 +130,15 @@
           "type": "string",
           "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$",
           "description": "The provider's expected availability, `YYYY-MM-DD`, read from the filed todo's `due`; written by the dependency update."
+        },
+        "providerRelease": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_]*@v?\\d[A-Za-z0-9._+-]*$",
+          "description": "For a candidate entry a TomSpecs provider took: the provider's release that took the candidate, `<product>@<version>`, read from the filed candidate's `change_item` (a candidate entry files one candidate); written by the dependency update."
+        },
+        "providerReleaseStatus": {
+          "enum": ["planned", "inWork", "released", "withdrawn"],
+          "description": "That release's status in the provider's `PRM` (`ReleaseStatus`); written by the dependency update."
         }
       }
     },

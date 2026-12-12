@@ -76,6 +76,7 @@ Its tests run with `python3 schemas/test_publish_schema.py`; they need
 <!-- schemas-table:start -->
 | Id | Owner | Source | Published versions |
 | --- | --- | --- | --- |
+| `candidates-sync-plan` | tom_specs_clitool | tom_ai/ai_build/tom_specs_clitool/schemas/candidates-sync-plan/1.0 | [1.0](candidates-sync-plan/1.0/candidates-sync-plan.schema.json) |
 | `change-report` | tom_specs_clitool | tom_ai/ai_build/tom_specs_clitool/schemas/change-report/1.1 | [1.0](change-report/1.0/change-report.schema.json), [1.1](change-report/1.1/change-report.schema.json) |
 | `clarification-worklist` | `tom_specs_clitool` | `tom_ai_build/tom_specs_clitool/schemas/clarification-worklist` | [1.0](clarification-worklist/1.0/clarification-worklist.schema.json) |
 | `consolidation` | tom_specs_clitool | tom_specs_clitool/schemas/consolidation/1.0 | [1.0](consolidation/1.0/consolidation.schema.json) |

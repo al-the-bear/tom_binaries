@@ -1,0 +1,147 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/candidates-sync-plan/1.0/candidates-sync-plan.schema.json",
+  "title": "Candidates sync plan",
+  "description": "The plan `tomspecs :spec-candidates-sync` writes (tom_specs_release_cycles.md, the candidates group): what keeps a product's candidates group level with the Solution Blueprint's open scope — every deferred feature and every feature of the stage plan no released release delivered. The extension applies it through its todo writers (`tomAi_syncSpecTodos`): the groups to make sure of (`ensureGroups`), the candidates to create, the fields to update, the candidates to move to another group and the todos to cancel with a note; `findings` is what the sync could not resolve. Nothing is written by the command. Owner: tom_specs_clitool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["format", "formatVersion", "quest", "product", "blueprint", "idStem", "candidatesGroup", "releases", "ensureGroups", "create", "update", "move", "cancel", "findings"],
+  "properties": {
+    "format": { "const": "candidates-sync-plan" },
+    "formatVersion": { "const": "1.0" },
+    "quest": { "$ref": "#/$defs/quest", "description": "The product's quest: every candidate is created there." },
+    "product": { "type": "string", "description": "The product (a product id of the quest's record)." },
+    "blueprint": { "type": "string", "description": "The Solution Blueprint as a candidate's `source` names it (`tomspecs:<blueprint>#<id>`)." },
+    "idStem": { "type": "string", "pattern": "^[a-z0-9]*cand$", "description": "The id stem of the todos the sync creates (`uamcand`); the extension generates each id from it with its date code." },
+    "candidatesGroup": { "type": ["string", "null"], "description": "The product's candidates group, `<quest>/<id>`; `null` while it does not exist (then `ensureGroups` creates it)." },
+    "releases": { "type": "array", "items": { "type": "string" }, "description": "The released releases whose delivery was read, `<product>@<version>`." },
+    "ensureGroups": { "type": "array", "items": { "$ref": "#/$defs/ensureGroup" }, "description": "Groups to create, in order: the candidates group first, then one group per stage, then the deferred group." },
+    "create": { "type": "array", "items": { "$ref": "#/$defs/create" }, "description": "Candidates to create, stage-plan features first, then deferred features, each in document order." },
+    "update": { "type": "array", "items": { "$ref": "#/$defs/update" }, "description": "Fields to set on candidates and groups already filed: the content from the specification, the source, and the blocked state." },
+    "move": { "type": "array", "items": { "$ref": "#/$defs/move" }, "description": "Candidates (or groups) to move to another group: a feature whose target stage changed moves to that stage's group." },
+    "cancel": { "type": "array", "items": { "$ref": "#/$defs/cancel" }, "description": "Todos to cancel with a note, never to delete: a feature removed from the specification or delivered, a group left without an open feature." },
+    "findings": { "type": "array", "items": { "$ref": "#/$defs/finding" }, "description": "What the sync could not resolve; nothing is planned for them." }
+  },
+  "$defs": {
+    "quest": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$" },
+    "todoRef": { "type": "string", "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*/[^/\\s]+$" },
+    "source": { "type": "string", "pattern": "^tomspecs:.+#.+$" },
+    "ensureGroup": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "kind", "quest", "file", "stem", "title", "product"],
+      "properties": {
+        "key": { "type": "string", "description": "The plan's key of the group (`candidates`, `stage/<stage id>`, `deferred`); `group`, `to` and a candidate's `group` name it." },
+        "kind": { "enum": ["candidates", "stage", "deferred"], "description": "candidates: the product's candidates group (`group_kind: candidates`), through the candidates write path; stage: the group of one stage's features; deferred: the group of the deferred features." },
+        "quest": { "$ref": "#/$defs/quest" },
+        "file": { "type": "string" },
+        "stem": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "product": { "type": "string" },
+        "group": { "type": "string", "description": "The group it is a member of: `candidates` (a key of this plan) or the candidates group `<quest>/<id>`." }
+      }
+    },
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["key", "kind", "item", "quest", "file", "stem", "title", "source", "product", "category", "group", "status", "processes"],
+      "properties": {
+        "key": { "type": "string", "description": "`feature/<id>` or `deferred/<id>`." },
+        "kind": { "enum": ["feature", "deferred"] },
+        "item": { "type": "string", "description": "The Blueprint item: a feature (`FPE-…`) or a deferred feature (`DFSCP-…`)." },
+        "quest": { "$ref": "#/$defs/quest" },
+        "file": { "type": "string" },
+        "stem": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string", "description": "From the feature entry: a feature's description; a deferred feature's description, target phase and deferral reason." },
+        "source": { "$ref": "#/$defs/source" },
+        "product": { "type": "string" },
+        "category": { "const": "C", "description": "A planned or deferred feature; planning confirms or changes it." },
+        "group": { "type": "string", "description": "Its group: a key of `ensureGroups` or a filed group `<quest>/<id>`." },
+        "status": { "enum": ["not-started", "blocked"] },
+        "blocked_by": { "type": "array", "items": { "type": "string" }, "minItems": 1, "description": "The open generated todos of the dependency changes the feature references (plain in the product's quest, `<quest>/<id>` in another)." },
+        "processes": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["process", "owner", "status"],
+            "properties": {
+              "process": { "const": "candidate" },
+              "owner": { "type": "string" },
+              "status": { "const": "accepted" }
+            }
+          },
+          "description": "The candidate process, `candidate@<product>`, written at `accepted`."
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["todo", "quest", "file", "source", "item", "fields"],
+      "properties": {
+        "todo": { "$ref": "#/$defs/todoRef" },
+        "quest": { "$ref": "#/$defs/quest" },
+        "file": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "item": { "type": "string" },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "title": { "type": "string" },
+            "description": { "type": ["string", "null"], "description": "`null` removes it." },
+            "source": { "$ref": "#/$defs/source" },
+            "blocked_by": { "type": "array", "items": { "type": "string" }, "description": "Empty removes it." },
+            "status": { "enum": ["not-started", "blocked"] }
+          }
+        }
+      }
+    },
+    "move": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["todo", "quest", "file", "source", "item", "from", "to"],
+      "properties": {
+        "todo": { "$ref": "#/$defs/todoRef" },
+        "quest": { "$ref": "#/$defs/quest" },
+        "file": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "item": { "type": "string" },
+        "from": { "type": ["string", "null"], "description": "The group it leaves, `<quest>/<id>`; `null` when it is in none." },
+        "to": { "type": "string", "description": "The group it joins: a key of `ensureGroups` or a filed group `<quest>/<id>`." }
+      }
+    },
+    "cancel": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["todo", "quest", "file", "source", "kind", "item", "note"],
+      "properties": {
+        "todo": { "$ref": "#/$defs/todoRef" },
+        "quest": { "$ref": "#/$defs/quest" },
+        "file": { "type": "string" },
+        "source": { "$ref": "#/$defs/source" },
+        "kind": { "enum": ["candidate", "group"] },
+        "item": { "type": "string" },
+        "note": { "type": "string", "description": "Written to the todo's notes with the cancellation." }
+      }
+    },
+    "finding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["code", "detail"],
+      "properties": {
+        "code": { "enum": ["unfiledDependency", "unknownStage", "duplicateCandidate"], "description": "unfiledDependency: a dependency change the feature references has no generated todo yet; unknownStage: a target stage no stage of the stage plan has; duplicateCandidate: a second live candidate of one item, not kept level." },
+        "item": { "type": "string" },
+        "todo": { "type": "string" },
+        "detail": { "type": "string" }
+      }
+    }
+  }
+}

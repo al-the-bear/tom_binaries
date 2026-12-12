@@ -1,0 +1,716 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/dependency-update-plan/1.0/dependency-update-plan.schema.json",
+  "title": "Dependency update plan",
+  "description": "The plan `tomspecs :spec-dep-update` writes (tom_specs_release_cycles.md, the dependency changes): what the extension applies on the todo side through its todo writers (`create`, `update`, `place`, `messages`), what a person decides (`proposals`), what the update derived and never stores (`derived`), what it wrote into the release document `PRM` (`prmWrites`), and the double check after the writes (`check`). `$defs/applied` is the extension's record of what it created, read back by `--applied`. Owner: tom_specs_clitool.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "format",
+    "formatVersion",
+    "release",
+    "prm",
+    "ownerQuest",
+    "idStem",
+    "create",
+    "update",
+    "place",
+    "proposals",
+    "messages",
+    "derived",
+    "prmWrites",
+    "check"
+  ],
+  "properties": {
+    "format": {
+      "const": "dependency-update-plan"
+    },
+    "formatVersion": {
+      "const": "1.0"
+    },
+    "release": {
+      "type": "string",
+      "description": "The release, `<product>@<version>`."
+    },
+    "prm": {
+      "type": "string",
+      "description": "The `PRM` as a filed todo's `source` names it (`tomspecs:<prm>#DEP-<n>`)."
+    },
+    "ownerQuest": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$",
+      "description": "The owning product's quest: every todo is created there."
+    },
+    "idStem": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+dep[0-9]*$",
+      "description": "The id stem of the todos filed for this release (`uamdep110`); the extension generates each id from it with its date code."
+    },
+    "create": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/create"
+      },
+      "description": "Todos to create, in order: a group before its members, an entry's primary todo first."
+    },
+    "update": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/update"
+      },
+      "description": "Fields to set on todos already filed: the owner's tracking flow and the `source` of an entry that moved here; never the provider's own edits."
+    },
+    "place": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/place"
+      },
+      "description": "Reference todos to place in another quest."
+    },
+    "proposals": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/proposal"
+      },
+      "description": "What only a person may accept, never applied by the update."
+    },
+    "messages": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/message"
+      },
+      "description": "Messages to another quest's quest master (an entry withdrawn)."
+    },
+    "derived": {
+      "$ref": "#/$defs/derived"
+    },
+    "prmWrites": {
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/prmWrite"
+      },
+      "description": "What this run wrote into the `PRM`'s dependency changes: planning state, no change marks."
+    },
+    "check": {
+      "$ref": "#/$defs/check"
+    }
+  },
+  "$defs": {
+    "create": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "key",
+        "entry",
+        "role",
+        "quest",
+        "file",
+        "stem",
+        "title",
+        "source",
+        "processes",
+        "on_event"
+      ],
+      "properties": {
+        "key": {
+          "type": "string",
+          "description": "The plan's key of the todo (`DEP-<n>/<role>`, `group/<provider>`); `group` and the applied record name it."
+        },
+        "entry": {
+          "type": "string",
+          "pattern": "^DEP-[1-9][0-9]*$"
+        },
+        "role": {
+          "enum": [
+            "candidate",
+            "group",
+            "change",
+            "pullRequest",
+            "recheck",
+            "negotiation",
+            "watch",
+            "request"
+          ],
+          "description": "candidate (internal TomSpecs), group and change (internal, other process), change, pullRequest and recheck (open source), negotiation (external, influenceable), watch and request (external product)."
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "file": {
+          "type": "string"
+        },
+        "stem": {
+          "type": "string"
+        },
+        "title": {
+          "type": "string"
+        },
+        "description": {
+          "type": "string"
+        },
+        "body": {
+          "type": "string",
+          "description": "The interface extract, a fragment of the specification."
+        },
+        "body_type": {
+          "const": "application/vnd.tom.tomspecs.fragment+yaml"
+        },
+        "source": {
+          "type": "string",
+          "pattern": "^tomspecs:.+#DEP-[1-9][0-9]*$"
+        },
+        "category": {
+          "const": "A",
+          "description": "A candidate's category: a request from another product."
+        },
+        "user_action": {
+          "const": true
+        },
+        "due": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}$"
+        },
+        "remind": {
+          "type": "object",
+          "description": "A reminder schedule, as the todo schema's `remind`."
+        },
+        "reminders": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          },
+          "description": "One-shot reminders, as the todo schema's `reminders`."
+        },
+        "group": {
+          "type": "string",
+          "description": "The group the todo is a member of: a key of this plan, or a filed group `<quest>/<id>`."
+        },
+        "optional": {
+          "const": true,
+          "description": "The extension asks before creating it."
+        },
+        "primary": {
+          "const": true,
+          "description": "The todo whose state the entry's state follows."
+        },
+        "status": {
+          "const": "group"
+        },
+        "members": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "A group's members, by key."
+        },
+        "phases": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "moment",
+              "position",
+              "members"
+            ],
+            "properties": {
+              "moment": {
+                "type": "string"
+              },
+              "position": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "members": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          },
+          "description": "A group's phases, one per synchronization point with the provider in order of position; written as the todo's `phases` (each its members' ids)."
+        },
+        "processes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "process"
+            ],
+            "properties": {
+              "process": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+              },
+              "owner": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+              }
+            }
+          },
+          "description": "The processes to start on it: the owner's tracking flow first."
+        },
+        "on_event": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "required": [
+              "when",
+              "action"
+            ],
+            "properties": {
+              "when": {
+                "enum": [
+                  "status",
+                  "flow",
+                  "member_added"
+                ]
+              },
+              "action": {
+                "const": "dependency_update"
+              }
+            }
+          }
+        }
+      }
+    },
+    "update": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "todo",
+        "quest",
+        "file",
+        "fields"
+      ],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "pattern": "^DEP-[1-9][0-9]*$"
+        },
+        "todo": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*/[^/\\s]+$"
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "file": {
+          "type": "string"
+        },
+        "fields": {
+          "type": "object",
+          "additionalProperties": false,
+          "minProperties": 1,
+          "properties": {
+            "processes": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "process",
+                  "owner",
+                  "status"
+                ],
+                "properties": {
+                  "process": {
+                    "const": "tracking"
+                  },
+                  "owner": {
+                    "type": "string",
+                    "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+                  },
+                  "status": {
+                    "type": "string"
+                  }
+                }
+              }
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^tomspecs:.+#DEP-[1-9][0-9]*$"
+            }
+          }
+        }
+      }
+    },
+    "place": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "kind",
+        "target",
+        "quest",
+        "file",
+        "provider",
+        "detail"
+      ],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "pattern": "^DEP-[1-9][0-9]*$"
+        },
+        "kind": {
+          "enum": [
+            "candidatesGroup",
+            "questMaster"
+          ],
+          "description": "candidatesGroup: a reference todo in the provider product's candidates group, through its candidates write path; questMaster: a reference todo in the partner's quest, delivered as a request to its quest master."
+        },
+        "target": {
+          "type": "string",
+          "description": "The key of the created todo it refers to."
+        },
+        "quest": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "file": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "provider": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "proposal": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "kind",
+        "entry",
+        "todo",
+        "concerns",
+        "ours",
+        "theirs",
+        "options",
+        "detail"
+      ],
+      "properties": {
+        "kind": {
+          "enum": [
+            "interfaceChanged",
+            "negotiationOutcome",
+            "bodyRefresh",
+            "memberAdded",
+            "todoDeleted"
+          ]
+        },
+        "entry": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "todo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "concerns": {
+          "enum": [
+            "text",
+            "todo"
+          ],
+          "description": "text: an interface definition; todo: a todo."
+        },
+        "side": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            "ours",
+            "theirs",
+            "both",
+            "unknown",
+            null
+          ]
+        },
+        "ours": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Our version: the current interface extract, or the filed todo."
+        },
+        "theirs": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "Their version: the todo's body, or the added todo."
+        },
+        "options": {
+          "type": "array",
+          "items": {
+            "enum": [
+              "adopt",
+              "keep",
+              "send",
+              "newEntry",
+              "addToEntry",
+              "ignore",
+              "refile",
+              "markRefused"
+            ]
+          }
+        },
+        "detail": {
+          "type": "string"
+        }
+      }
+    },
+    "message": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "to",
+        "quest",
+        "text"
+      ],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "pattern": "^DEP-[1-9][0-9]*$"
+        },
+        "to": {
+          "const": "questMaster"
+        },
+        "quest": {
+          "type": "string",
+          "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*$"
+        },
+        "text": {
+          "type": "string"
+        }
+      }
+    },
+    "derived": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "features",
+        "stages"
+      ],
+      "description": "Derived, never written: a feature is takeable when every dependency change it needs is agreed, a stage ready when every feature of it is takeable.",
+      "properties": {
+        "features": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "feature",
+              "takeable",
+              "entries",
+              "waitingFor"
+            ],
+            "properties": {
+              "feature": {
+                "type": "string"
+              },
+              "takeable": {
+                "type": "boolean"
+              },
+              "entries": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^DEP-[1-9][0-9]*$"
+                }
+              },
+              "waitingFor": {
+                "type": "array",
+                "items": {
+                  "type": "string",
+                  "pattern": "^DEP-[1-9][0-9]*$"
+                }
+              }
+            }
+          }
+        },
+        "stages": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "stage",
+              "ready",
+              "features",
+              "waitingFor"
+            ],
+            "properties": {
+              "stage": {
+                "type": "string"
+              },
+              "ready": {
+                "type": "boolean"
+              },
+              "features": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "waitingFor": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "prmWrite": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "entry",
+        "field",
+        "old",
+        "new"
+      ],
+      "properties": {
+        "entry": {
+          "type": "string",
+          "pattern": "^DEP-[1-9][0-9]*$"
+        },
+        "field": {
+          "enum": [
+            "spec.generated",
+            "spec.state",
+            "spec.plannedAvailability",
+            "spec.providerRelease",
+            "spec.providerReleaseStatus"
+          ]
+        },
+        "old": {},
+        "new": {}
+      }
+    },
+    "check": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "outcome",
+        "findings"
+      ],
+      "properties": {
+        "outcome": {
+          "enum": [
+            "clean",
+            "findings"
+          ]
+        },
+        "findings": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "code",
+              "detail"
+            ],
+            "properties": {
+              "code": {
+                "type": "string"
+              },
+              "entry": {
+                "type": "string"
+              },
+              "item": {
+                "type": "string"
+              },
+              "todo": {
+                "type": "string"
+              },
+              "side": {
+                "type": "string"
+              },
+              "detail": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    },
+    "applied": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "format",
+        "created"
+      ],
+      "description": "The extension's record of what it created from a plan (`tomspecs :spec-dep-update --applied <file>`): each todo with the entry it was filed for, its id, the flow its state follows and its statuses.",
+      "properties": {
+        "format": {
+          "const": "dependency-update-applied"
+        },
+        "formatVersion": {
+          "const": "1.0"
+        },
+        "created": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "entry",
+              "todo"
+            ],
+            "properties": {
+              "key": {
+                "type": "string"
+              },
+              "entry": {
+                "type": "string",
+                "pattern": "^DEP-[1-9][0-9]*$"
+              },
+              "todo": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*/[^/\\s]+$"
+              },
+              "flow": {
+                "type": "string",
+                "pattern": "^[A-Za-z0-9][A-Za-z0-9_-]*@[A-Za-z0-9][A-Za-z0-9_-]*$"
+              },
+              "flowStatus": {
+                "type": "string"
+              },
+              "status": {
+                "type": "string"
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

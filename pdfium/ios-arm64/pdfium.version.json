@@ -1,0 +1,16 @@
+{
+  "project": "pdfium-binaries",
+  "repository": "https://github.com/bblanchon/pdfium-binaries",
+  "tag": "chromium/8152",
+  "pdfium_version": "159.0.8152.0",
+  "asset": "pdfium-ios-device-arm64.tgz",
+  "asset_url": "https://github.com/bblanchon/pdfium-binaries/releases/download/chromium/8152/pdfium-ios-device-arm64.tgz",
+  "asset_sha256": "720108deb507122b46ffc9478436790318a07fbeeb835275f140d99069ea2845",
+  "library": "libpdfium.dylib",
+  "library_sha256": "ec12d3f706c1433723d7e8ca3ea548e209b9e658560177d8c41bc805d1da4cd5",
+  "build": "is_debug=false pdf_enable_v8=false pdf_enable_xfa=false target_cpu=\"arm64\" target_environment=\"device\" target_os=\"ios\"",
+  "release_published": "2026-11-10",
+  "taken_in": "2026-12-12",
+  "signing": "as published; the application's build signs it (Android: the APK signature; iOS: Flutter embeds it as pdfium.framework and signs it)",
+  "licence": "BSD-3-Clause (PDFium) with permissive third-party licences, build scripts MIT; see LICENSE and licenses/"
+}

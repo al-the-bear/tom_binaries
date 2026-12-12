@@ -45,14 +45,18 @@ licence texts are in sqlite_vec/LICENSE-MIT and sqlite_vec/LICENSE-APACHE.
 
 pdfium/<platform>/ holds PDFium as built by the pdfium-binaries project
 (https://github.com/bblanchon/pdfium-binaries; PDFium itself:
-https://pdfium.googlesource.com/pdfium), the variant without V8 and XFA.
-PDFium is BSD 3-Clause; the third-party code built into it (FreeType,
-HarfBuzz, ICU, libjpeg-turbo, OpenJPEG, libpng, zlib, lcms2, abseil, ...) is
-under permissive licences; the pdfium-binaries build scripts are MIT. The texts
-travel with the library: pdfium/<platform>/LICENSE (the build scripts) and
-pdfium/<platform>/licenses/ (PDFium and every third-party component). The
-release, the archive's SHA-256 and the date taken in are in
-pdfium/<platform>/pdfium.version.json.
+https://pdfium.googlesource.com/pdfium), the variant without V8 and XFA, for
+darwin-arm64 (libpdfium.dylib), android-arm64 and android-x64 (libpdfium.so),
+ios-arm64 and ios-arm64-simulator (libpdfium.dylib; an iOS application
+embeds it as pdfium.framework). PDFium is BSD 3-Clause; the third-party code
+built into it (FreeType under its FTL, HarfBuzz, ICU, libjpeg-turbo,
+OpenJPEG, libpng, zlib, lcms2, abseil, ...; on Android also Catapult,
+cpu_features and libunwind) is under permissive licences, with no LGPL or
+GPL part on any platform; the pdfium-binaries build scripts are MIT. The
+texts travel with the library: pdfium/<platform>/LICENSE (the build scripts)
+and pdfium/<platform>/licenses/ (PDFium and every third-party component).
+The release, the archive's and the library's SHA-256, the build arguments
+and the date taken in are in pdfium/<platform>/pdfium.version.json.
 
 The scripts of this repository (the *_pull_executables, commit_and_push and
 marktext launcher scripts) are licensed under the BSD 3-Clause licence:

@@ -17,7 +17,6 @@ still applies to the binary as stated.
 | buildkit, bk, findproject, wssetup | tom_build_kit             | https://github.com/al-the-bear/tom_basics          | BSD 3-Clause |
 | testkit, tk                     | tom_test_kit                | https://github.com/al-the-bear/tom_devops          | BSD 3-Clause |
 | issuekit, ik                    | tom_issue_kit               | https://github.com/al-the-bear/tom_devops          | BSD 3-Clause |
-| tom                             | tom_build_cli               | https://github.com/al-the-bear/tom_devops          | BSD 3-Clause |
 | astgen                          | tom_ast_generator           | https://github.com/al-the-bear/tom_d4rt            | BSD 3-Clause |
 | d4rtgen                         | tom_d4rt_generator          | https://github.com/al-the-bear/tom_d4rt            | BSD 3-Clause |
 | dcli                            | tom_d4rt_dcli               | https://github.com/al-the-bear/tom_d4rt            | BSD 3-Clause |

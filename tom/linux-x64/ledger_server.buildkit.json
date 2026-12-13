@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/distributed/tom_dist_ledger_tool",
   "buildkit": "1.56.0",
-  "fingerprint": "11fe5c489695b5699fcdf8296afdb54ed526621ea75e4391e10e4917904f2636",
-  "builtAt": "2026-12-12T23:56:01.061065Z",
+  "fingerprint": "30ba75e1d40aeb1dc84f6f7247076bdd967e71690700d4b869eb212d1f0f9558",
+  "builtAt": "2026-12-13T11:56:52.189359Z",
   "size": 8498032,
-  "sha256": "9524b885dd08521778e79a967b99001d2bdb3cbe08535fbb474e6a691f9bfaea"
+  "sha256": "d237cb12f77871ba68e605e85778d5a0018bd68039b53f65600e19e3c792f520"
 }

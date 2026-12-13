@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/d4rt/tom_d4rt_generator",
   "buildkit": "1.56.0",
-  "fingerprint": "6e951c2331e780efd1aa8549ce2e008dd2384c01f346787f7758034a37ef05ce",
-  "builtAt": "2026-12-13T10:14:08.490635Z",
+  "fingerprint": "e7e684dc78ed4d6d81ba8b606c3743bc9fa1f12b4f1a0bd1fe35418a58bc47b9",
+  "builtAt": "2026-12-13T11:54:31.025023Z",
   "size": 20973776,
   "sha256": "5ae8bf3811995fc2b9f35bb2ed98da7dab48e141bb4643f65fda639ef5c45598"
 }

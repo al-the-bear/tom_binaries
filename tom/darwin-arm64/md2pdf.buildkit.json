@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/devops/tom_md2pdf",
   "buildkit": "1.56.0",
-  "fingerprint": "c143f6fff76dbbec7a1becb61f2db6830e8bace1ef4992c7f4389941fe0c8ae5",
-  "builtAt": "2026-12-12T23:54:20.253447Z",
+  "fingerprint": "4358bdac6ff395f35f96830cb6b241f2c71833ba01fa69849385580898ab2615",
+  "builtAt": "2026-12-13T11:58:27.349896Z",
   "size": 10587712,
   "sha256": "52421f58899b8f3617fce6fdc8da3e67dd612812dfb49e79ed54a190038eea99"
 }

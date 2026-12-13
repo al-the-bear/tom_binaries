@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/d4rt/tom_dcli_exec",
-  "buildkit": "1.55.5",
-  "fingerprint": "2fb5279e2cf41135e567479561e24331dbc2da601218032e09ed0c8a4df8f592",
-  "builtAt": "2026-12-12T19:42:57.197811Z",
+  "buildkit": "1.56.0",
+  "fingerprint": "60c9e9b2a27c9c0ecea7322f2bbb4372621ff987bb0dc33857cc1738303ce2f6",
+  "builtAt": "2026-12-13T00:03:02.450787Z",
   "size": 23896384,
-  "sha256": "24456e185446c53a6c1446632d391984021d3edf2593ce894f29480f3738263b"
+  "sha256": "ba2841dbfa8a64b305d761d108945f69f3d549f67154845d18df1f4dcc8d4058"
 }

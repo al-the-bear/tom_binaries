@@ -1,0 +1,8 @@
+{
+  "compiler": {
+    "fingerprint": "ffdf5922bea56b32250160d485329fac782b5e3ad8e02efff340f68723dfeaf6",
+    "outputs": [
+      "win32-x64/dart_editor_bundler.exe"
+    ]
+  }
+}

@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/d4rt/tom_ast_generator",
-  "buildkit": "1.56.0",
-  "fingerprint": "82d8c4a1c8dc2e31524b62a29319b1c6b5e9db535076c4026f90a30345ea8cfc",
-  "builtAt": "2026-12-13T11:57:45.654852Z",
+  "buildkit": "1.56.1",
+  "fingerprint": "67b29e16875b3e024ae5576448aba68fbe44a737dbd1bd342c1fd115b38e5bd7",
+  "builtAt": "2026-12-13T16:25:52.743688Z",
   "size": 20412352,
-  "sha256": "37f21404dc57412b426f191c1aa74a0d69ba6797cdd4515668d46a41e2681dbe"
+  "sha256": "f21e23ce7424b7d23417ecb0a75851092f59cdd3437b3feb474d3dd31fdca110"
 }

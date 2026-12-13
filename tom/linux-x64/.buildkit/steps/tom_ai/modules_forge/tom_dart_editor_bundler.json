@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "847d898ccb74534fb6c11bccb5776509c6227ab370aaf552ec4161475b187ad3",
+    "fingerprint": "ad2e112b4724e02bb6ef6e70f41278e239483d80721140335ebbe6c6ee94d2c5",
     "outputs": [
       "linux-x64/dart_editor_bundler"
     ]

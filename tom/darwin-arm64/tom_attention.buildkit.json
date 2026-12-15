@@ -1,0 +1,10 @@
+{
+  "format": "buildkit-output",
+  "formatVersion": 1,
+  "project": "tom_ai/basics/tom_build_base",
+  "buildkit": "1.56.2",
+  "fingerprint": "c06e73134cd1b0ff9226bdfbbb811815214c11925fdb5f5a9271af50c3e0551e",
+  "builtAt": "2026-12-15T12:14:38.717601Z",
+  "size": 7764176,
+  "sha256": "c0c65ce3a4b6f020e6f1beee9f92f715a7a82dfb8180b0bf7b330c2b2e3161fe"
+}

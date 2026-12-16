@@ -1,8 +1,9 @@
 {
   "compiler": {
-    "fingerprint": "11aaafd835cba01b8d510a45aee5661749f052411e349a770186f83497873550",
+    "fingerprint": "2a155ed876d01760993c0143ac53dbd1a7ceaa28f534a5d15005ecdf9d8872df",
     "outputs": [
-      "darwin-arm64/reflectiongenerator"
+      "darwin-arm64/reflectiongenerator",
+      "linux-x64/reflectiongenerator"
     ]
   }
 }

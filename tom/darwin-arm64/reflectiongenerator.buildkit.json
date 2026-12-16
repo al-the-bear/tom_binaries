@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/reflection/tom_reflection_generator",
-  "buildkit": "1.56.0",
-  "fingerprint": "11aaafd835cba01b8d510a45aee5661749f052411e349a770186f83497873550",
-  "builtAt": "2026-12-13T11:54:51.797272Z",
-  "size": 20412368,
-  "sha256": "8d8fa59858651b6c213633d71c4be4356a606210f43b976ac1cdc2db824bf210"
+  "buildkit": "1.56.2",
+  "fingerprint": "2a155ed876d01760993c0143ac53dbd1a7ceaa28f534a5d15005ecdf9d8872df",
+  "builtAt": "2026-12-16T13:05:08.540143Z",
+  "size": 20874704,
+  "sha256": "1075b5f696cdf9b11c008b19af92e7ffae38bcc850437e9fadc6d6153443fb18"
 }

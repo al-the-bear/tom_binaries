@@ -81,6 +81,22 @@
     }
   };
 
+  // src/i18n.ts
+  var installed;
+  function lookup() {
+    if (installed) return installed;
+    try {
+      const i18n = extensionApi().i18n;
+      if (i18n) return (name, substitutions) => i18n.getMessage(name, substitutions);
+    } catch {
+    }
+    return void 0;
+  }
+  function msg(name, ...substitutions) {
+    const text = lookup()?.(name, substitutions.length > 0 ? substitutions : void 0);
+    return text || name;
+  }
+
   // src/webauthn.ts
   function toBase64Url(bytes) {
     const view = bytes instanceof ArrayBuffer ? new Uint8Array(bytes) : new Uint8Array(bytes.buffer, bytes.byteOffset, bytes.byteLength);
@@ -153,7 +169,7 @@
         void Promise.resolve(menus.removeAll()).then(
           () => menus.create({
             id: "tsm-fill",
-            title: "Fill from Tom Secrets Manager",
+            title: msg("contextMenuFill"),
             contexts: ["editable"]
           })
         );
@@ -361,7 +377,7 @@
           { op: "tsm.checkList", token },
           c.frameId
         );
-        if (!check?.ok) return { refused: check?.refused ?? "The list is gone." };
+        if (!check?.ok) return { refused: check?.refused ?? msg("refusedListGone") };
       }
       const answer = await this.withHost(
         (h) => h.request("fill", { entryId, ...this.target(c), totp: true })
@@ -487,7 +503,7 @@
       if (answer === "save") {
         const check = await this.toContent(tabId, { op: "tsm.checkBar", token }, 0);
         if (!check?.ok) {
-          return { error: { kind: "covered", message: check?.refused ?? "The bar is gone." } };
+          return { error: { kind: "covered", message: check?.refused ?? msg("refusedBarGone") } };
         }
       }
       this.proposals.delete(tabId);
@@ -719,7 +735,7 @@
     }
   };
   function refused() {
-    return { error: { kind: "denied", message: "not for this sender" } };
+    return { error: { kind: "denied", message: msg("errorNotForSender") } };
   }
 
   // src/safari.ts

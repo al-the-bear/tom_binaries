@@ -24,6 +24,60 @@
 		<data>
 		I2GQ4s3InNkW8lLKK+ow6WYyWmk=
 		</data>
+		<key>Resources/de.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			ngvKfd6tsJ/NJjBerukb0agwAh0=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/de.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			dVDZNLrdenVxBzlXqYWO2EEgGdA=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/en.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			WSR4H8H/WLueBZQJv2hsUa1yhrg=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/en.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			lS45VsHBKXh3Xth8cB7HTKaHWF0=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/es.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			e6Gs23l+SA/DvuV2C6ppnlE6SVU=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/es.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			hcLLSTNg/Uo40mimWN3am7ZIl2Q=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/file_selector_macos_file_selector_macos.bundle/Contents/Info.plist</key>
 		<data>
 		0rog4TszGmjafu/Ux271h0gOLaA=
@@ -34,7 +88,7 @@
 		</data>
 		<key>Resources/flutter_local_notifications_flutter_local_notifications.bundle/Contents/Info.plist</key>
 		<data>
-		Z72htQTSJRnODyvP/BRzj0+Uq18=
+		ZhWGGX9JgeoVf1S1K7+asiynjxU=
 		</data>
 		<key>Resources/flutter_local_notifications_flutter_local_notifications.bundle/Contents/Resources/PrivacyInfo.xcprivacy</key>
 		<data>
@@ -48,6 +102,24 @@
 		<data>
 		YIiJ5tHvqBeSpBm2mcfVZdaGz3E=
 		</data>
+		<key>Resources/fr.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			63QuAXcORLagGSKv4QOnSADVeaE=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/fr.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash</key>
+			<data>
+			Z7pS9ih3R9OKhYwJmIiQZy3cG4g=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/licenses/LICENSE.mldsa-native</key>
 		<data>
 		6bDrGUZE38ZalKtR6rf8ZT+hJNI=
@@ -62,19 +134,19 @@
 		</data>
 		<key>Resources/tsm/bin/tom_secrets_service</key>
 		<data>
-		1ImhZd1Y5cwLiIZgtnmxvnibuyQ=
+		7hW6A9ZGbRKaJ0yDxnNSLCiEImY=
 		</data>
 		<key>Resources/tsm/bin/tsm</key>
 		<data>
-		MDxH2kYw4D+4eA3yiPuGYqnJKMs=
+		qyyZKVL+RvaYC2AYWyhXd6oWggA=
 		</data>
 		<key>Resources/tsm/bin/tsm-browser-host</key>
 		<data>
-		R24dONaFPMFJEHvs0w+QGerFqjo=
+		37LH9w2Qqo2b4uKD8eUoFAFCHPI=
 		</data>
 		<key>Resources/tsm/lib/libtom_pqc.dylib</key>
 		<data>
-		SsQXrYOLmq6PH+IXv6UpJqQBSpg=
+		geSoxUOfFtDzNsBQrD+MJKgvSp4=
 		</data>
 		<key>Resources/url_launcher_macos_url_launcher_macos.bundle/Contents/Info.plist</key>
 		<data>
@@ -91,7 +163,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			d0LDE366TGKG5Qzg7b/uifkRj4M=
+			MhKdl5n4aAaCKb4PbEOQQhoTFLI=
 			</data>
 			<key>requirement</key>
 			<string>identifier "io.flutter.flutter.app" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "76GL2352WM"</string>
@@ -109,7 +181,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			ky3J4AbDDbC3+O3nGvQzma8QGoo=
+			CWcTtfiYmdTbcXy57JymwKI94Bs=
 			</data>
 			<key>requirement</key>
 			<string>identifier "io.flutter.flutter.native-assets.objective-c" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "76GL2352WM"</string>
@@ -118,7 +190,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			8WiR2KGvktw7cJvGQePfo/Uzf/k=
+			3jT5yyd1FbFek5v7iHsvOxj4anI=
 			</data>
 			<key>requirement</key>
 			<string>identifier "io.flutter.flutter.native-assets.tom-pqc" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "76GL2352WM"</string>
@@ -127,7 +199,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			1IWvCyxJJPPIdSUVWnI/UwuzgMk=
+			3CrXP6wZrNQo6rhvdf2ZEoLgeUc=
 			</data>
 			<key>requirement</key>
 			<string>identifier "de.kyaw.tomSecretsApp.autofill" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "76GL2352WM"</string>
@@ -136,7 +208,7 @@
 		<dict>
 			<key>cdhash</key>
 			<data>
-			z3MsDDotY+IgiipF2viayad7IXo=
+			Mos6xhl32AXNmap963soPeIVNfQ=
 			</data>
 			<key>requirement</key>
 			<string>identifier "de.kyaw.tomSecretsApp.safari" and anchor apple generic and certificate 1[field.1.2.840.113635.100.6.2.6] /* exists */ and certificate leaf[field.1.2.840.113635.100.6.1.13] /* exists */ and certificate leaf[subject.OU] = "76GL2352WM"</string>
@@ -176,6 +248,60 @@
 			B1r+6mxzb0/nYKm0UfkwCk83XXUNjIx81Jty7AFW/9k=
 			</data>
 		</dict>
+		<key>Resources/de.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			sopRBYPLKYX8WQaFVXWkdJxzjwiVS/zjKoGv+ipevUk=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/de.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			2s3XuhbhhDSyjSyr+fRInXIaWAqh5cFoz5LLVzO3CLg=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/en.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			GRbRtJuNbCSSuqfpPegN6dV+zVTmAFyHjOAw7jwCQdM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/en.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			JTQC1k2ToDLiCOdSIr9BrEgjAFTIZiwEJK8oprJWWOg=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/es.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			t14FHi54BQEaVZgX0b8kvoVz7H8lye1hwadnuG+7UCM=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/es.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			vKKOOUq0PjoVprmDa05TLbhPnzN0UGPaeFTKxDq1P4Q=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
 		<key>Resources/file_selector_macos_file_selector_macos.bundle/Contents/Info.plist</key>
 		<dict>
 			<key>hash2</key>
@@ -194,7 +320,7 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			83dh1dhQGtBS/w/yVqIz9KoGJowsD9ttc9nFAWAejM4=
+			1kHW6sH+ZyCevsOBP95Qq+cqP7kjqwW+th48e9NJhvY=
 			</data>
 		</dict>
 		<key>Resources/flutter_local_notifications_flutter_local_notifications.bundle/Contents/Resources/PrivacyInfo.xcprivacy</key>
@@ -217,6 +343,24 @@
 			<data>
 			RyJqKWCN8gatChEOav61p3/1dawd+cdr/bLW37P6/tE=
 			</data>
+		</dict>
+		<key>Resources/fr.lproj/InfoPlist.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PnQPIz6Tj7TRfYSJdL3PShPIQ56+bhk7xn/UM8LMLR4=
+			</data>
+			<key>optional</key>
+			<true/>
+		</dict>
+		<key>Resources/fr.lproj/MainMenu.strings</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			tqfXe0KvqL7qElPVASSOUkpduhVL1oM03YTVgY/1mOc=
+			</data>
+			<key>optional</key>
+			<true/>
 		</dict>
 		<key>Resources/licenses/LICENSE.mldsa-native</key>
 		<dict>
@@ -243,28 +387,28 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			m03cJdUw3sayL04Bssf2aUN3daCFjPPDgRzKLin9/UM=
+			YcIJRDLY+g7QAyhwF1BuDU3iDzgqdhkXNOKw/KqNrY4=
 			</data>
 		</dict>
 		<key>Resources/tsm/bin/tsm</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			wYWxby7D5RKmI4n/xBpmHCAx73Tdx9Tqi8f58bkanS0=
+			jVY9cYyHmQYvp+HVgbnHgrr/RJcp9MZ8aD92BU7GceE=
 			</data>
 		</dict>
 		<key>Resources/tsm/bin/tsm-browser-host</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			hrmHZF9rI1X+h20cLPbuyx1bcyKWrmdW/APc3cP3K64=
+			E0Pyu15eMyPvcgqdQ8rN+J2s3/kM8FwpLT4KxcgxA7w=
 			</data>
 		</dict>
 		<key>Resources/tsm/lib/libtom_pqc.dylib</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			dZyfSV+uvcWtdPjbHTBp3IeFdxz0L0BmtVwlTOudKuQ=
+			ZxRSK8D3VYpGgqgTVuk42FQvtMUHrmILCjd4wT4LPCA=
 			</data>
 		</dict>
 		<key>Resources/url_launcher_macos_url_launcher_macos.bundle/Contents/Info.plist</key>

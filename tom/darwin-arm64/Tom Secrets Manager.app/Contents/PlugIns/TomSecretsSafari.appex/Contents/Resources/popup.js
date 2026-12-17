@@ -7,7 +7,39 @@
     throw new Error("no extension API here");
   }
 
+  // src/i18n.ts
+  var installed;
+  function lookup() {
+    if (installed) return installed;
+    try {
+      const i18n = extensionApi().i18n;
+      if (i18n) return (name, substitutions) => i18n.getMessage(name, substitutions);
+    } catch {
+    }
+    return void 0;
+  }
+  function msg(name, ...substitutions) {
+    const text = lookup()?.(name, substitutions.length > 0 ? substitutions : void 0);
+    return text || name;
+  }
+  function uiLanguage() {
+    try {
+      return extensionApi().i18n?.getUILanguage?.();
+    } catch {
+      return void 0;
+    }
+  }
+  function localizePage(doc) {
+    const lang = uiLanguage();
+    if (lang) doc.documentElement.lang = lang;
+    for (const el2 of Array.from(doc.querySelectorAll("[data-i18n]"))) {
+      const name = el2.dataset.i18n;
+      if (name) el2.textContent = msg(name);
+    }
+  }
+
   // src/view.ts
+  var productName = "Tom Secrets Manager";
   function el(doc, tag, props = {}) {
     const e = doc.createElement(tag);
     if (props.text !== void 0) e.textContent = props.text;
@@ -23,22 +55,27 @@
   }
   function closeButton(doc, onClick) {
     const b = button(doc, "\xD7", "tsm-close", onClick, "close");
-    b.title = "Close";
-    b.setAttribute("aria-label", "Close");
+    const label = msg("closeButton");
+    b.title = label;
+    b.setAttribute("aria-label", label);
     return b;
   }
-  var noHostText = "This browser is not connected to Tom Secrets Manager. In the app, open Settings \u203A Integrations \u203A Browsers and turn this browser on.";
-  var noSafariAppText = "The Tom Secrets Manager app could not be reached. Open it once, and turn the extension on in Safari \u203A Settings \u203A Extensions.";
+  function noHostText() {
+    return msg("errorNoHost");
+  }
+  function noSafariAppText() {
+    return msg("errorNoSafariApp");
+  }
   function describeError(error) {
     switch (error.kind) {
       case "unreachable":
-        return error.reason === "safari_app" ? noSafariAppText : noHostText;
+        return error.reason === "safari_app" ? noSafariAppText() : noHostText();
       case "denied":
-        return error.reason === "not_allowed_op" ? "Tom Secrets Manager does not recognise this browser host: reinstall the browser integration." : `Not allowed: ${error.message}`;
+        return error.reason === "not_allowed_op" ? msg("errorHostNotRecognised") : msg("errorNotAllowed", error.message);
       case "not_running":
-        return "Tom Secrets Manager is not running.";
+        return msg("stateNotRunning");
       case "locked":
-        return "Tom Secrets Manager is locked.";
+        return msg("stateLocked");
       default:
         return error.message;
     }
@@ -47,7 +84,7 @@
     const doc = root2.ownerDocument;
     root2.replaceChildren();
     const header = el(doc, "header");
-    const heading = answer.passkey ? `Sign in to ${answer.site} with a passkey` : answer.site ? `Logins for ${answer.site}` : "Tom Secrets Manager";
+    const heading = answer.passkey ? msg("listHeadingPasskey", answer.site) : answer.site ? msg("listHeadingLogins", answer.site) : productName;
     header.append(el(doc, "strong", { text: heading }));
     if (actions.close) header.append(closeButton(doc, actions.close));
     root2.append(header);
@@ -56,26 +93,26 @@
       return;
     }
     if (answer.state === "not_running") {
-      root2.append(el(doc, "p", { text: "Tom Secrets Manager is not running.", id: "tsm-state" }));
-      root2.append(button(doc, "Open Tom Secrets Manager", "tsm-open-app", () => actions.openApp(), "primary"));
+      root2.append(el(doc, "p", { text: msg("stateNotRunning"), id: "tsm-state" }));
+      root2.append(button(doc, msg("buttonOpenApp"), "tsm-open-app", () => actions.openApp(), "primary"));
       return;
     }
     if (answer.state === "locked") {
-      root2.append(el(doc, "p", { text: "Tom Secrets Manager is locked.", id: "tsm-state" }));
-      root2.append(button(doc, "Unlock in Tom Secrets Manager", "tsm-unlock", () => actions.unlock(), "primary"));
+      root2.append(el(doc, "p", { text: msg("stateLocked"), id: "tsm-state" }));
+      root2.append(button(doc, msg("buttonUnlock"), "tsm-unlock", () => actions.unlock(), "primary"));
       return;
     }
     if (answer.crossSite) {
       root2.append(
         el(doc, "p", {
-          text: `The login form is in a frame of ${answer.crossSite}, inside ${answer.site}.`,
+          text: msg("crossSiteText", answer.crossSite, answer.site),
           id: "tsm-cross-site"
         })
       );
       root2.append(
         button(
           doc,
-          `Show the logins of ${answer.crossSite}`,
+          msg("crossSiteButton", answer.crossSite),
           "tsm-frame-site",
           () => actions.frameSite(),
           "primary"
@@ -86,7 +123,7 @@
     if (answer.candidates.length === 0) {
       root2.append(
         el(doc, "p", {
-          text: "No login of this site that this browser may use. Tom Secrets Manager asks you to approve the browser when the app is open; a refusal stays under Clients \u203A Allow list.",
+          text: msg("listNoCandidates"),
           id: "tsm-none"
         })
       );
@@ -94,7 +131,8 @@
     }
     const filter = el(doc, "input", { id: "tsm-filter" });
     filter.type = "search";
-    filter.placeholder = "Filter";
+    filter.placeholder = msg("filterPlaceholder");
+    filter.setAttribute("aria-label", filter.placeholder);
     const list = el(doc, "ul", { id: "tsm-candidates" });
     const show = (query) => {
       list.replaceChildren(
@@ -120,7 +158,7 @@
     fill2.append(el(doc, "span", { text: c.userName, className: "user" }));
     item.append(fill2);
     if (c.hasTotp) {
-      item.append(button(doc, "Copy code", `tsm-totp-${c.entryId}`, () => actions.copyCode(c.entryId)));
+      item.append(button(doc, msg("buttonCopyCode"), `tsm-totp-${c.entryId}`, () => actions.copyCode(c.entryId)));
     }
     return item;
   }
@@ -128,6 +166,7 @@
   // src/popup.ts
   var api = extensionApi();
   var root = document.getElementById("tsm-root");
+  localizePage(document);
   async function load(unlock = false) {
     const answer = await api.runtime.sendMessage({ op: "tsm.popup", unlock });
     const token = answer.token;
@@ -149,7 +188,7 @@
     box.addEventListener("change", () => {
       void api.runtime.sendMessage({ op: "tsm.never", never: !box.checked });
     });
-    label.append(box, " Offer to save logins on this site");
+    label.append(box, ` ${msg("popupOfferToSave")}`);
     return label;
   }
   async function fill(token, entryId) {

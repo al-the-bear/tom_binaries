@@ -7,6 +7,37 @@
     throw new Error("no extension API here");
   }
 
+  // src/i18n.ts
+  var installed;
+  function lookup() {
+    if (installed) return installed;
+    try {
+      const i18n = extensionApi().i18n;
+      if (i18n) return (name, substitutions) => i18n.getMessage(name, substitutions);
+    } catch {
+    }
+    return void 0;
+  }
+  function msg(name, ...substitutions) {
+    const text = lookup()?.(name, substitutions.length > 0 ? substitutions : void 0);
+    return text || name;
+  }
+  function uiLanguage() {
+    try {
+      return extensionApi().i18n?.getUILanguage?.();
+    } catch {
+      return void 0;
+    }
+  }
+  function localizePage(doc) {
+    const lang = uiLanguage();
+    if (lang) doc.documentElement.lang = lang;
+    for (const el2 of Array.from(doc.querySelectorAll("[data-i18n]"))) {
+      const name = el2.dataset.i18n;
+      if (name) el2.textContent = msg(name);
+    }
+  }
+
   // src/seen.ts
   function watchSeen(doc) {
     const Observer = doc.defaultView?.IntersectionObserver;
@@ -28,7 +59,9 @@
     }
     return () => seen2;
   }
-  var notSeenText = "Nothing was done: the page covered or faded this list. If you can see it, click again.";
+  function notSeenBarText() {
+    return msg("notSeenBar");
+  }
 
   // src/size.ts
   function contentHeight(root2) {
@@ -48,6 +81,7 @@
   }
 
   // src/view.ts
+  var productName = "Tom Secrets Manager";
   function el(doc, tag, props = {}) {
     const e = doc.createElement(tag);
     if (props.text !== void 0) e.textContent = props.text;
@@ -61,18 +95,22 @@
     b.addEventListener("click", onClick);
     return b;
   }
-  var noHostText = "This browser is not connected to Tom Secrets Manager. In the app, open Settings \u203A Integrations \u203A Browsers and turn this browser on.";
-  var noSafariAppText = "The Tom Secrets Manager app could not be reached. Open it once, and turn the extension on in Safari \u203A Settings \u203A Extensions.";
+  function noHostText() {
+    return msg("errorNoHost");
+  }
+  function noSafariAppText() {
+    return msg("errorNoSafariApp");
+  }
   function describeError(error) {
     switch (error.kind) {
       case "unreachable":
-        return error.reason === "safari_app" ? noSafariAppText : noHostText;
+        return error.reason === "safari_app" ? noSafariAppText() : noHostText();
       case "denied":
-        return error.reason === "not_allowed_op" ? "Tom Secrets Manager does not recognise this browser host: reinstall the browser integration." : `Not allowed: ${error.message}`;
+        return error.reason === "not_allowed_op" ? msg("errorHostNotRecognised") : msg("errorNotAllowed", error.message);
       case "not_running":
-        return "Tom Secrets Manager is not running.";
+        return msg("stateNotRunning");
       case "locked":
-        return "Tom Secrets Manager is locked.";
+        return msg("stateLocked");
       default:
         return error.message;
     }
@@ -80,13 +118,13 @@
   function renderBar(root2, answer2, actions) {
     const doc = root2.ownerDocument;
     root2.replaceChildren();
-    const what = answer2.state === "changed" ? `Update the password of ${answer2.userName ?? "your login"} for ${answer2.site}?` : `Save the login${answer2.userName ? ` ${answer2.userName}` : ""} for ${answer2.site}?`;
-    root2.append(el(doc, "strong", { text: "Save in Tom Secrets Manager?", id: "tsm-bar-title" }));
+    const what = answer2.state === "changed" ? answer2.userName ? msg("barUpdateUser", answer2.userName, answer2.site) : msg("barUpdate", answer2.site) : answer2.userName ? msg("barSaveUser", answer2.userName, answer2.site) : msg("barSave", answer2.site);
+    root2.append(el(doc, "strong", { text: msg("barTitle"), id: "tsm-bar-title" }));
     root2.append(el(doc, "p", { text: what, id: "tsm-bar-what" }));
     const row = el(doc, "div", { className: "actions" });
-    row.append(button(doc, "Save", "tsm-bar-save", actions.save, "primary"));
-    row.append(button(doc, "Not now", "tsm-bar-not-now", actions.notNow));
-    row.append(button(doc, "Never for this site", "tsm-bar-never", actions.never));
+    row.append(button(doc, msg("barButtonSave"), "tsm-bar-save", actions.save, "primary"));
+    row.append(button(doc, msg("barButtonNotNow"), "tsm-bar-not-now", actions.notNow));
+    row.append(button(doc, msg("barButtonNever"), "tsm-bar-never", actions.never));
     root2.append(row);
   }
   function showNotice(root2, text) {
@@ -97,11 +135,11 @@
   function renderBarOutcome(root2, error) {
     const doc = root2.ownerDocument;
     root2.replaceChildren();
-    root2.append(el(doc, "strong", { text: "Tom Secrets Manager" }));
+    root2.append(el(doc, "strong", { text: productName }));
     root2.append(
       el(doc, "p", {
         id: "tsm-bar-outcome",
-        text: error ? error.kind === "unavailable" ? "Tom Secrets Manager is not open, so the login could not be handed to it." : error.kind === "denied" ? 'Tom Secrets Manager refused it: approve this browser ("Always in this browser") first.' : describeError(error) : "Sent to the app: save it there under Proposals."
+        text: error ? error.kind === "unavailable" ? msg("barOutcomeUnavailable") : error.kind === "denied" ? msg("barOutcomeDenied") : describeError(error) : msg("barOutcomeSent")
       })
     );
   }
@@ -110,17 +148,18 @@
   var api = extensionApi();
   var token = location.hash.slice(1);
   var root = document.getElementById("tsm-root");
+  localizePage(document);
   var seen = watchSeen(document);
   var outcomeMs = 4e3;
   async function answer(choice) {
     if (choice === "save" && seen() === false) {
-      showNotice(root, notSeenText.replace("this list", "this bar"));
+      showNotice(root, notSeenBarText());
       return;
     }
     const a = await api.runtime.sendMessage({ op: "tsm.barAnswer", token, answer: choice });
     if (choice !== "save") return;
     if (a?.error?.kind === "covered") {
-      showNotice(root, a.error.message.replace("this list", "this bar"));
+      showNotice(root, a.error.message);
       return;
     }
     renderBarOutcome(root, a?.error);

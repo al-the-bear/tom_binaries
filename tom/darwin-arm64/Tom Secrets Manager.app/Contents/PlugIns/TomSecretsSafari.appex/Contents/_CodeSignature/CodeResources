@@ -8,9 +8,25 @@
 		<data>
 		JHEb7glZhUPiCraXduFNZ504FGs=
 		</data>
+		<key>Resources/_locales/de/messages.json</key>
+		<data>
+		4HKw97ju0bGkxXD9LTRdSNprWF8=
+		</data>
+		<key>Resources/_locales/en/messages.json</key>
+		<data>
+		L/NWipEyJJJ71D/jlmRIVx6Oa2Y=
+		</data>
+		<key>Resources/_locales/es/messages.json</key>
+		<data>
+		hZ1unxdkrcVxKB5hXzv3kGqP+OU=
+		</data>
+		<key>Resources/_locales/fr/messages.json</key>
+		<data>
+		pDrouwoOQnnchGwnlHRiAWgzgQc=
+		</data>
 		<key>Resources/background.js</key>
 		<data>
-		LjmSLnqA345vqzcRql0kND2zZnM=
+		Y5q15o5rTK3pR4gD0vZ+BmaYZa8=
 		</data>
 		<key>Resources/bar.html</key>
 		<data>
@@ -18,11 +34,11 @@
 		</data>
 		<key>Resources/bar.js</key>
 		<data>
-		aJgFYu3+kcYBrdSIrQ86DgOrUMQ=
+		NtlHRFVzpao5+ii18osZ6V7IzN8=
 		</data>
 		<key>Resources/content.js</key>
 		<data>
-		/FzX01EaYbik3wpgK+7XEmTwa0k=
+		9tqtCImf3I3VWjyHOLZ8n4pRfWY=
 		</data>
 		<key>Resources/icons/icon-128.png</key>
 		<data>
@@ -42,23 +58,23 @@
 		</data>
 		<key>Resources/list.html</key>
 		<data>
-		XD+Rys7L7I8OyZEFPqcl5HInHew=
+		lvNnKe/uo/HOhyfVzDEabBL7Q4A=
 		</data>
 		<key>Resources/list.js</key>
 		<data>
-		31ORcQ2pv+m2oVOapbulfjosNuQ=
+		drb9kKMICKFWP8HPqNY1gdO6nwU=
 		</data>
 		<key>Resources/manifest.json</key>
 		<data>
-		EI5JJufFXvqCT9gPI7Fr+XH+M1g=
+		NajanRZVkVp1Cjx2M11wPurPF8w=
 		</data>
 		<key>Resources/popup.html</key>
 		<data>
-		2skNHExS99c76CSIqgkPiptX/mQ=
+		+ncR6FEq27zu7Ub8SFtylYR2h98=
 		</data>
 		<key>Resources/popup.js</key>
 		<data>
-		1xCp5nGuILl7J59vubxUL4lheLA=
+		MEAWorb/IfU+DPs4zDi//FmmxqM=
 		</data>
 		<key>Resources/view.css</key>
 		<data>
@@ -74,11 +90,39 @@
 			4Z5bkU6kYmQoRBiGS+rRRJ4B+Ruvd0jXj1aR8N8mafc=
 			</data>
 		</dict>
+		<key>Resources/_locales/de/messages.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Btd5qe+i5CnhXCWkqp2YCNbyoxK+QBuPzzjXu469XTg=
+			</data>
+		</dict>
+		<key>Resources/_locales/en/messages.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			X8zhXX6unY6xbRGMaKG24U14JLyRkeGTvTeA926KgqE=
+			</data>
+		</dict>
+		<key>Resources/_locales/es/messages.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Fwi97YTp/FcS/SoASHsy785+tkXDc5PjatEfia8czX4=
+			</data>
+		</dict>
+		<key>Resources/_locales/fr/messages.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			8plAWbKiQ3UGFfwHcp5o2pmhb++6KPpfMNJNzTeAL7k=
+			</data>
+		</dict>
 		<key>Resources/background.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AXHY/rBP7YY4wHbq+2+EwnISgLA/J1QU09qaLz1dM3s=
+			pkdM5M6N7TOxcGpoMHiKYV5eu+fGxJ5DRHRbD8Sjp98=
 			</data>
 		</dict>
 		<key>Resources/bar.html</key>
@@ -92,14 +136,14 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			YUdP1TyEVHPzDHuhT0bO41pd1G5axNU9RfRB4FuIss4=
+			Rt9LCRb95/My20ZgLVVoCDeWpzAEOyb5dDLp5kccuyc=
 			</data>
 		</dict>
 		<key>Resources/content.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			P1269m/qPoQDf2I1DaK2k5FaLOUCJhGevoBQJ+9Kgfw=
+			TFWMv1+ZLdn3kfdMbE/ntm2Ee1OXWgBa5FpFYAwnUp4=
 			</data>
 		</dict>
 		<key>Resources/icons/icon-128.png</key>
@@ -134,35 +178,35 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			KLQz6RWh5b9Dtn6UqVfh5q9Ad4DAir9+yNbDkq+3nGQ=
+			eD+dgr+Eq0MEGrS97Txo1ndhcD5IO65WSa8CTxM9/Uk=
 			</data>
 		</dict>
 		<key>Resources/list.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			F1uWWltEFLg3muJLHl6eFCvHupl7KhU+16nQ6kgCPB0=
+			+vYhD9sBVJrPLU2voCQ3nb5/EI0k8V1MmWXQFGyZEGU=
 			</data>
 		</dict>
 		<key>Resources/manifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			jRUFicaKm8MUKngfxzC2D/6p+0AB9tDxNB2kWrKAI4o=
+			Ohkd3ZUGz6C/18CMVFSccFoybtqdAj/ldCvfAyBbe2w=
 			</data>
 		</dict>
 		<key>Resources/popup.html</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			7uMubW+Dp39bO4jN2VrKohUdulJ2FyW9lXCb2auNnLo=
+			fpLQYqT94bW5j/R7YpmPd+p1cSn/ObM1FVGcSbYNnac=
 			</data>
 		</dict>
 		<key>Resources/popup.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			vxuyKXTj0iblG/8ya1y9VASKIKg7WgIbYc5NY2RIl3c=
+			Czwjm8os9CQtaA7kr71mh5YG9CXWUciY2i+Y8GX/qXw=
 			</data>
 		</dict>
 		<key>Resources/view.css</key>

@@ -10,27 +10,51 @@
 		</data>
 		<key>Resources/flutter_assets/AssetManifest.bin</key>
 		<data>
-		qR9U24Qo2jmJL4QN0mj/eaIEo10=
+		r+jG/3hWRlQaAIkWUvdHCQOa68w=
 		</data>
 		<key>Resources/flutter_assets/FontManifest.json</key>
 		<data>
-		+D1xbIOooc3ypce1+jh+mmLy1J0=
+		vKJkVIcw+LGHFnKJGwrQwCREv68=
 		</data>
 		<key>Resources/flutter_assets/NOTICES.Z</key>
 		<data>
-		lACtS3+cPaz1iFzkoug8aZln7bk=
+		sUc/8Eqw7x5/Gpiux9/MkNaB88Q=
 		</data>
 		<key>Resources/flutter_assets/NativeAssetsManifest.json</key>
 		<data>
 		A/MYuKsY9P4OL8ZIAMLrVgem78o=
 		</data>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_auth.json</key>
+		<data>
+		Tnwo2KszZ73hkUMr7RNBtdm5vF4=
+		</data>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_de.json</key>
+		<data>
+		EGQRRnnow963Ja+qtMEVUh1JpkE=
+		</data>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_en.json</key>
+		<data>
+		VmHVQqeDxN3WPTq6oHVZozRUk8Y=
+		</data>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_es.json</key>
+		<data>
+		EJx5cHZWXupbUxl3tdjf9bUvgeU=
+		</data>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_fr.json</key>
+		<data>
+		iy6PQzdEok90QJKgFCt74Tj3/3A=
+		</data>
 		<key>Resources/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
 		<data>
-		Ke5p5y8uUB7eyfNYA1eE2ooIuL8=
+		5RcyPFbH7mVaLaFQ8hmm7jfdpLk=
+		</data>
+		<key>Resources/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
+		<data>
+		Bvk+P1ykE1PGRdktwgwDyz6AOqM=
 		</data>
 		<key>Resources/flutter_assets/packages/flutter_local_notifications_web/web/notifications_service_worker.js</key>
 		<data>
-		PGjh/l590dm3BAtwJGDweVTbn+s=
+		CDIjcp8FM5b6Fnx6/4SKVVeBJOQ=
 		</data>
 		<key>Resources/flutter_assets/packages/tom_secrets_desktop/assets/tray/attention.ico</key>
 		<data>
@@ -56,6 +80,10 @@
 		<data>
 		w6HD71L1yTDeG4G3epBtlVYAjVU=
 		</data>
+		<key>Resources/flutter_assets/packages/tom_secrets_ui/lib/resources/theme/tom_secrets_ui_theme.json</key>
+		<data>
+		n351QJ6c9J/AsGabnBq37lsdMKo=
+		</data>
 		<key>Resources/flutter_assets/shaders/ink_sparkle.frag</key>
 		<data>
 		NAa66dzMWpIpWUSq3255PIKJ6iw=
@@ -78,21 +106,21 @@
 		<dict>
 			<key>hash2</key>
 			<data>
-			RR5dlqenusaaPBtWN/9zY6hN6RxwHp6KPF8n5kfQeLE=
+			vgWGAcCrtsGlCn1bZvbqKUgvHvw18s336uWkDYbkcLA=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/FontManifest.json</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			KLHrKz0uGtYLjIsPkQCxzL9JL3+pf1vrtR6pfnOSbn0=
+			zX4DZFvESy3Ue3y2JvUcTsv1Whl6t3JBYotHrBZfviE=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/NOTICES.Z</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			AAGVNyGXLpphgN8Mc8D6/XEPdC0aZhgXMW2mWPsKHBc=
+			QubvTiC6+VPGhlxgp8UJwroAX2jBwgbIQW+TexTe9c0=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/NativeAssetsManifest.json</key>
@@ -102,18 +130,60 @@
 			1J8EarO4R1o/H2l5513h6TLfk0UDpgCkQqbW8lxbzoo=
 			</data>
 		</dict>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_auth.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			1z8eTRCGAbqFHr5mgAteC8KtyzY4O9p5Bostg8qmWhU=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_de.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			O/OnEGu1RbX4glk238c6kVrAdL26cq6tidLVlnxDQUc=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_en.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			/Y/Z3WYLWnyEPvodwzhKdeyku0Uio7LMkaD475Z9kbY=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_es.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			r887Bb5OzC/stjhqqsA4VV0LZeKo5ff2y1bokJ7OEFs=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/assets/resources/tom_secrets_app_fr.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			PaNi6IkJ5sljordIcguvzRqvCnVXensDwi3WMivqtTo=
+			</data>
+		</dict>
 		<key>Resources/flutter_assets/fonts/MaterialIcons-Regular.otf</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			lFKMPqj0CLvGGah+e4ikD/iTVXNREkNbvc8QWQXPJ/E=
+			eRxCRK2DzGbIWccmMO6yrWqvMzRuYt0nBhvrPR9zdxw=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/packages/cupertino_icons/assets/CupertinoIcons.ttf</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			Z8RP6Rg7AC553ef2l34piGYcmj5KPF/OloeH79vtgjw=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/packages/flutter_local_notifications_web/web/notifications_service_worker.js</key>
 		<dict>
 			<key>hash2</key>
 			<data>
-			Vm9H3MwPQX8BZKPQhSM0w0DQlBRyr0P8Ze5QoxRVUFg=
+			HDHRhOef0fJ8EJsNjUvjNVDu4u4H5Go9bPM3sqWsuvc=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/packages/tom_secrets_desktop/assets/tray/attention.ico</key>
@@ -156,6 +226,13 @@
 			<key>hash2</key>
 			<data>
 			+zug/hhnxbPFlbJXsOA9tJ7sljRmagrhHGDTZzgNbow=
+			</data>
+		</dict>
+		<key>Resources/flutter_assets/packages/tom_secrets_ui/lib/resources/theme/tom_secrets_ui_theme.json</key>
+		<dict>
+			<key>hash2</key>
+			<data>
+			zmxMabiB1sW14TjQCFxfYn5bivY/TbIC8bs4YIL1rgs=
 			</data>
 		</dict>
 		<key>Resources/flutter_assets/shaders/ink_sparkle.frag</key>

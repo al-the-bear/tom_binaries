@@ -85,6 +85,22 @@
     return { userName, password, change: false };
   }
 
+  // src/i18n.ts
+  var installed;
+  function lookup() {
+    if (installed) return installed;
+    try {
+      const i18n = extensionApi().i18n;
+      if (i18n) return (name, substitutions) => i18n.getMessage(name, substitutions);
+    } catch {
+    }
+    return void 0;
+  }
+  function msg(name, ...substitutions) {
+    const text = lookup()?.(name, substitutions.length > 0 ? substitutions : void 0);
+    return text || name;
+  }
+
   // src/visibility.ts
   function browserProbe(doc) {
     const view = doc.defaultView;
@@ -195,7 +211,8 @@
     for (const [x, y] of testPoints(rect)) {
       const top = probe.at(x, y)[0];
       if (!top || !within(top, el)) {
-        return `covered by ${top ? top.tagName.toLowerCase() : "nothing"} at ${Math.round(x)},${Math.round(y)}`;
+        const [px, py] = [String(Math.round(x)), String(Math.round(y))];
+        return top ? msg("problemCoveredAt", top.tagName.toLowerCase(), px, py) : msg("problemNothingAt", px, py);
       }
     }
     return void 0;
@@ -230,7 +247,7 @@
       if (!(number(s.opacity) > 0.05)) continue;
       const r = probe.rect(e);
       if (r.width < 1 || r.height < 1 || !intersects(r, rect)) continue;
-      return `covered by ${e.tagName.toLowerCase()}`;
+      return msg("problemCovered", e.tagName.toLowerCase());
     }
     return void 0;
   }
@@ -244,15 +261,15 @@
     return false;
   }
   function clickProblem(box, host, probe, doc, expected, changedAt, own = /* @__PURE__ */ new Set()) {
-    if (probe.now() - changedAt < armDelayMs) return "it was just shown or moved";
+    if (probe.now() - changedAt < armDelayMs) return msg("problemJustShown");
     const drawn = drawnProblem(box, probe);
     if (drawn) return drawn;
     const rect = probe.rect(box);
     if (expected) {
       const off = Math.abs(rect.left - expected.left) > 2 || Math.abs(rect.top - expected.top) > 2 || Math.abs(rect.width - expected.width) > 2 || Math.abs(rect.height - expected.height) > 2;
-      if (off) return "it was moved or resized by the page";
+      if (off) return msg("problemMoved");
     }
-    if (shareInViewport(rect, probe) < 0.5) return "it is mostly outside the window";
+    if (shareInViewport(rect, probe) < 0.5) return msg("problemMostlyOutside");
     return hitProblem(host, rect, probe) ?? coverProblem(host, rect, probe, doc, own);
   }
   function fieldProblem(field, probe, own = /* @__PURE__ */ new Set()) {
@@ -260,12 +277,12 @@
     if (drawn) return drawn;
     const rect = probe.rect(field);
     if (rect.width < minFieldWidth || rect.height < minFieldHeight) {
-      return `it is only ${Math.round(rect.width)} \xD7 ${Math.round(rect.height)} px`;
+      return msg("problemTooSmall", String(Math.round(rect.width)), String(Math.round(rect.height)));
     }
-    if (shareInViewport(rect, probe) < 0.5) return "it is outside the window";
+    if (shareInViewport(rect, probe) < 0.5) return msg("problemOutside");
     const [x, y] = testPoints(rect)[0];
     const top = probe.at(x, y).find((e) => ![...own].some((o) => within(e, o)));
-    if (top && !within(top, field)) return `covered by ${top.tagName.toLowerCase()}`;
+    if (top && !within(top, field)) return msg("problemCovered", top.tagName.toLowerCase());
     return void 0;
   }
 
@@ -305,12 +322,24 @@
     }
     input.dispatchEvent(new (view?.Event ?? Event)("change", { bubbles: true }));
   }
+  function hiddenText(kind, problem) {
+    switch (kind) {
+      case "userName":
+        return msg("fieldHiddenUserName", problem);
+      case "password":
+        return msg("fieldHiddenPassword", problem);
+      case "otp":
+        return msg("fieldHiddenOneTimeCode", problem);
+      case "newPassword":
+        return msg("fieldHiddenNewPassword", problem);
+    }
+  }
   function hiddenField(targets, probe, own = /* @__PURE__ */ new Set()) {
     if (!probe) return void 0;
     for (const [field, what] of targets) {
       field.scrollIntoView?.({ block: "nearest", inline: "nearest" });
       const problem = fieldProblem(field, probe, own);
-      if (problem) return `the page's ${what} field is hidden (${problem})`;
+      if (problem) return hiddenText(what, problem);
     }
     return void 0;
   }
@@ -320,7 +349,7 @@
       [fields.password, values.password],
       [fields.otp, values.totp]
     ];
-    const names = ["user name", "password", "one-time code"];
+    const names = ["userName", "password", "otp"];
     const refused = hiddenField(
       pairs.flatMap(
         ([field, value], i) => field && value ? [[field, names[i]]] : []
@@ -440,7 +469,8 @@
       const root = host.attachShadow({ mode: "closed" });
       const button = this.doc.createElement("button");
       button.type = "button";
-      button.title = kind === "newPassword" ? "Suggest a password (Tom Secrets Manager)" : "Logins from Tom Secrets Manager";
+      button.title = kind === "newPassword" ? msg("shieldSuggestPassword") : msg("shieldLogins");
+      button.setAttribute("aria-label", button.title);
       button.style.cssText = `all:initial;cursor:pointer;display:block;width:${iconSize}px;height:${iconSize}px;`;
       button.appendChild(shield(this.doc));
       button.addEventListener("mousedown", (e) => e.preventDefault());
@@ -509,7 +539,7 @@
     return Math.min(max, Math.max(min, Math.ceil(height)));
   }
   function refusal(what, problem) {
-    return `Nothing was done: ${what} was not shown as it should be (${problem}). If you can see it, click again.`;
+    return what === "list" ? msg("refusedList", problem) : msg("refusedBar", problem);
   }
   var submitWords = /sign\s?in|log\s?in|continue|next|submit|save|change|update|register|sign\s?up|create|anmelden|weiter|speichern/i;
   var ContentScript = class {
@@ -725,7 +755,7 @@
           if (!message.popup) {
             if (message.token !== this.token) return null;
             const problem = this.listProblem();
-            if (problem) return { refused: refusal("this list", problem) };
+            if (problem) return { refused: refusal("list", problem) };
           }
           this.refresh();
           const outcome = await fillLogin(
@@ -735,19 +765,19 @@
             this.probe ?? void 0,
             this.own(void 0)
           );
-          if (outcome.refused) return { ...outcome, refused: `Nothing was filled: ${outcome.refused}.` };
+          if (outcome.refused) return { ...outcome, refused: msg("nothingFilled", outcome.refused) };
           if (!message.popup) await this.closeList(false);
           return outcome;
         }
         case "tsm.checkList": {
           if (message.token !== this.token) return null;
           const problem = this.listProblem();
-          return problem ? { refused: refusal("this list", problem) } : { ok: true };
+          return problem ? { refused: refusal("list", problem) } : { ok: true };
         }
         case "tsm.checkBar": {
           if (message.token !== this.barToken) return null;
           const problem = this.barProblem();
-          return problem ? { refused: refusal("the bar", problem) } : { ok: true };
+          return problem ? { refused: refusal("bar", problem) } : { ok: true };
         }
         case "tsm.closeList":
           if (message.token === this.token) this.removeList();
@@ -755,14 +785,14 @@
         case "tsm.doFillNew": {
           if (message.token !== this.token) return null;
           const problem = this.listProblem();
-          if (problem) return { refused: refusal("this list", problem) };
+          if (problem) return { refused: refusal("list", problem) };
           this.refresh();
           const hidden = hiddenField(
-            this.newFields.map((f) => [f, "new password"]),
+            this.newFields.map((f) => [f, "newPassword"]),
             this.probe ?? void 0,
             this.own(void 0)
           );
-          if (hidden) return { refused: `Nothing was filled: ${hidden}.` };
+          if (hidden) return { refused: msg("nothingFilled", hidden) };
           for (const field of this.newFields) setFieldValue(field, message.password);
           await this.closeList(false);
           return { filled: this.newFields.length };
@@ -858,7 +888,7 @@
       const host = this.host;
       const frame = this.listFrame;
       const at = this.listAt;
-      if (!host || !frame || !at) return "it is gone";
+      if (!host || !frame || !at) return msg("problemGone");
       const view = this.doc.defaultView;
       const height = Number.parseFloat(frame.style.height);
       const expected = at.fixed ? { left: this.clientWidth() - 12 - listWidth, top: 12, width: listWidth, height } : {
@@ -883,7 +913,7 @@
       if (!probe) return void 0;
       const host = this.barHost;
       const frame = this.barFrame;
-      if (!host || !frame) return "it is gone";
+      if (!host || !frame) return msg("problemGone");
       const height = Number.parseFloat(frame.style.height);
       return clickProblem(
         frame,

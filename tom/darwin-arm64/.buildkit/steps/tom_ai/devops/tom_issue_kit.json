@@ -1,9 +1,8 @@
 {
   "compiler": {
-    "fingerprint": "a8484da0301173dc683a414ae51459ce17011782c3a94394abeef8923f0221c5",
+    "fingerprint": "8af5472df696abfcaed598e6c2e1d3a263da0a8abe9a5726cfdb80abd2856aeb",
     "outputs": [
-      "darwin-arm64/issuekit",
-      "linux-x64/issuekit"
+      "darwin-arm64/issuekit"
     ]
   }
 }

@@ -18,7 +18,7 @@ Each platform folder holds the workspace's CLI binaries (dcli, buildkit, …)
 and the two binaries the VS Code extension carries:
 
 | File | What |
-| ---- | ---- |
+| --- | --- |
 | `tom_bs[.exe]` | the DartScript bridge (`tom_ai/vscode/tom_vscode_bridge`) |
 | `tom_bs.build.json` | its build stamp: the versioner stamp it prints on start (version, build, commit), build time, platform, hash of the bridge sources it was built from (no host: the repository is public) |
 | `validate_codespecs[.exe]` | CodeSpecs validation (`tom_ai/ai_build/tom_specs_clitool`) |
@@ -44,7 +44,7 @@ The Tom Secrets Manager (from `app_secrets_manager/tom_secrets_build`'s
 `:release` on the platform's host; darwin-arm64, linux-x64 and win32-x64):
 
 | Path | What |
-| ---- | ---- |
+| --- | --- |
 | `tom_secrets_manager/` | the tools for a server: `bin/tsm`, `bin/tom_secrets_service`, `bin/tsm-browser-host`, on Windows `bin/tom-secrets-service-host.exe` (the system install's service host), `lib/` (tom_pqc's native library, which the service loads), `LICENSE`, `THIRD_PARTY.md`, `licenses/` |
 | `tsm` | darwin-arm64, linux-x64: a link to `tom_secrets_manager/bin/tsm`, so `tsm` is on the PATH and still finds the service beside its real path |
 | `tsm.cmd`, `tsm` | win32-x64: `tsm.cmd` (cmd, PowerShell) and `tsm` (Git Bash) start `tom_secrets_manager\bin\tsm.exe` by its path, so it finds the service beside it |
@@ -56,7 +56,7 @@ The office editors' LibreOfficeKit helper (from
 `tom_ai/modules/tom_office_host`'s `buildkit :compiler`; darwin-arm64):
 
 | Path | What |
-| ---- | ---- |
+| --- | --- |
 | `tom_office_host` | the helper the office editor starts, one per document (protocol 1 on stdin and stdout); ad-hoc signed |
 | `libtom_office_host_lok.dylib` | its C trampoline, loaded from beside the executable; ad-hoc signed |
 
@@ -79,6 +79,18 @@ Every `create_*_vsix` script of the extension replaces it, and writes
 [`vscode_extension/vsix/README.md`](vscode_extension/vsix/README.md): the
 commit it was built from, size, script, and the platforms whose Dart binaries
 it carries. Install it with `code --install-extension tom-ai-extension.vsix`.
+
+## The MD Browser page bundle
+
+[`md_browser/`](md_browser/) holds the MD Browser page of the VS Code extension
+as a platform-independent bundle for hosts other than the editor (Webwork's
+`tom_md_browser`): the page, its shared components, the vendored `marked`,
+`mermaid` and codicons, the protocol as data and `manifest.json` (bundle
+version, protocol version, the tom_vscode commit it is built from, every file
+with its sha256). Every `create_*_vsix` release of the extension writes it
+(`scripts/md-browser-bundle.cjs publish`), reproducibly, and commits only that
+folder. How a host pulls a copy, checks its version and shows the page:
+[`md_browser/README.md`](md_browser/README.md).
 
 ## sqlite-vec extension
 

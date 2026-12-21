@@ -1,0 +1,31 @@
+
+.doc-picker-toolbar {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 4px 0;
+}
+.doc-picker-toolbar label {
+    font-size: 11px;
+    color: var(--vscode-descriptionForeground);
+    white-space: nowrap;
+}
+.doc-picker-toolbar select {
+    max-width: 220px;
+    min-width: 100px;
+    background: var(--vscode-dropdown-background);
+    color: var(--vscode-dropdown-foreground);
+    border: 1px solid var(--vscode-dropdown-border);
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-size: var(--vscode-font-size);
+}
+.doc-picker-toolbar input[type="text"] {
+    background: var(--vscode-input-background);
+    color: var(--vscode-input-foreground);
+    border: 1px solid var(--vscode-input-border);
+    border-radius: 2px;
+    padding: 2px 4px;
+    font-size: var(--vscode-font-size);
+}

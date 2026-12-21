@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!--
+      The Markdown Browser's page. It names nothing of the host that shows it:
+      every location, the content security policy's source, the document
+      picker's three pieces and optional first-paint data are tokens the host
+      fills when it composes the page (src/utils/mdBrowserPage.ts lists them;
+      the editor's host is buildHtml in src/handlers/markdownBrowser-handler.ts,
+      through the webview loader's renderer).
+
+      The policy admits inline styles and scripts (the picker's are inlined) and
+      the external bundles from the host's source. main.js takes the host object
+      once and publishes it as window.__tomVscodeApi; the page's other scripts
+      and the picker read it there.
+    -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src {{cspSource}} 'unsafe-inline'; script-src {{cspSource}} 'unsafe-inline'; font-src {{cspSource}}; img-src {{cspSource}} data: https:;">
+    <link href="{{codiconsUri}}" rel="stylesheet" />
+    <link href="{{sharedUri}}/mdOverlay.css" rel="stylesheet" />
+    <link href="{{baseUri}}/style.css" rel="stylesheet" />
+    <link href="{{sharedUri}}/assistOverlay.css" rel="stylesheet" />
+    <style>
+{{pickerCss}}
+    </style>
+</head>
+<body>
+    <!-- tomAi_askInMdBrowser: the agent's buttons and "Keep this file", above everything (askBar.js) -->
+    <div class="ask-bar" id="askBar" hidden></div>
+
+    <!-- Action Bar: one panel; its groups and their elements wrap onto more lines when the panel is narrow -->
+    <div class="action-bar">
+        <div class="picker-area">
+            {{pickerHtml}}
+        </div>
+        <div class="nav-area">
+            <button class="icon-btn" id="openInEditorBtn" title="Open in Editor">
+                <span class="codicon codicon-go-to-file"></span>
+            </button>
+            <button class="icon-btn" id="openExternalBtn" title="Open in External Viewer">
+                <span class="codicon codicon-link-external"></span>
+            </button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="backBtn" disabled title="Go Back">
+                <span class="codicon codicon-arrow-left"></span>
+            </button>
+            <button class="icon-btn" id="forwardBtn" disabled title="Go Forward">
+                <span class="codicon codicon-arrow-right"></span>
+            </button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="reloadBtn" title="Reload Current File">
+                <span class="codicon codicon-refresh"></span>
+            </button>
+            <button class="icon-btn" id="reconnectBtn" title="Reconnect live watch (re-attach auto-update to the file)">
+                <span class="codicon codicon-plug"></span>
+            </button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="toggle-btn" id="fullIdBtn" title="Show each heading's full (dotted) ID underneath it">Full ID</button>
+            <button class="toggle-btn" id="crlfBtn" title="Convert escaped / literal line-break characters into real newlines">CR/LF</button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="editModeBtn" title="Edit mode: edit or extend paragraphs in place">
+                <span class="codicon codicon-edit"></span>
+            </button>
+            <button class="icon-btn" id="trackBtn" aria-pressed="false" title="Track changes: off — an edit of a paragraph changes the text. On: the edit is written as marks (added, removed, replaced) to accept or reject">
+                <span class="codicon codicon-diff"></span>
+            </button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="foldAllBtn" title="Fold all sections">
+                <span class="codicon codicon-collapse-all"></span>
+            </button>
+            <select id="foldLevelSelect" class="fold-level-select" title="Heading level to fold or unfold"></select>
+            <button class="icon-btn" id="foldLevelBtn" title="Fold all headings of the selected level">
+                <span class="codicon codicon-fold"></span>
+            </button>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="indentBtn" title="Indent headings and their sections by heading level">
+                <span class="codicon codicon-indent"></span>
+            </button>
+            <select id="indentSizeSelect" class="fold-level-select" title="Spaces of indentation per heading level">
+                <option value="1">1 sp</option>
+                <option value="2" selected>2 sp</option>
+                <option value="3">3 sp</option>
+                <option value="4">4 sp</option>
+                <option value="6">6 sp</option>
+                <option value="8">8 sp</option>
+            </select>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <!-- Reading: how the reading notation's marked text is shown (DocSpecs § Reading Notation). -->
+            <button class="icon-btn" id="readAllBtn" title="Show all marked text (every kind in its fullest mode)">
+                <span class="codicon codicon-eye"></span>
+            </button>
+            <span class="nav-kind">
+                <button class="nav-kind-btn" id="readKindBtn" title="How each kind of marked text is shown: collapsed, as a marker, dimmed or shown">Reading</button>
+                <div class="nav-kind-pop read-kind-pop" id="readKindPop" hidden></div>
+            </span>
+            <button class="icon-btn" id="saveDefaultsBtn" title="Save as default: this panel's indent on/off and size, search category and reading modes become the settings new panels open with (in every workspace)">
+                <span class="codicon codicon-save"></span>
+            </button>
+            <!-- Export / Import of a TomSpecs document's readable rendition (capability readableExchange). -->
+            <span id="readableExchange" class="readable-exchange" hidden>
+                <button class="icon-btn" id="exportBtn" title="Export: a readable rendition (.readable.md) of this document, and HTML or PDF from it">
+                    <span class="codicon codicon-export"></span>
+                </button>
+                <button class="icon-btn" id="importBtn" title="Import: merge a changed .readable.md of this document back into it (a preview first)">
+                    <span class="codicon codicon-desktop-download"></span>
+                </button>
+            </span>
+            <span style="width:1px; height:16px; background:var(--vscode-panel-border); margin:0 2px;"></span>
+            <button class="icon-btn" id="navPrevBtn" title="Previous (of the kinds chosen beside)">
+                <span class="codicon codicon-arrow-up"></span>
+            </button>
+            <span class="nav-kind">
+                <button class="nav-kind-btn" id="navKindBtn" title="What the arrows step through — tick one kind or several">Unanswered</button>
+                <div class="nav-kind-pop" id="navKindPop" hidden>
+                    <label><input type="checkbox" data-nav-kind="changes"> Changes</label>
+                    <label><input type="checkbox" data-nav-kind="comments"> Comments</label>
+                    <label><input type="checkbox" data-nav-kind="inline"> Inline comments</label>
+                    <label><input type="checkbox" data-nav-kind="questions"> Questions</label>
+                    <label><input type="checkbox" data-nav-kind="unanswered" checked> Unanswered</label>
+                    <label><input type="checkbox" data-nav-kind="marked"> Marked: check here</label>
+                    <label><input type="checkbox" data-nav-kind="agent"> Agent comments</label>
+                    <label><input type="checkbox" data-nav-kind="errors"> Errors</label>
+                    <label title="Changes a release made (marks naming their change items) and the headings of the sections they changed"><input type="checkbox" data-nav-kind="releaseChanges"> Release changes</label>
+                    <div class="nav-kind-head" title="The release changes of one change item: its marks and the headings naming it">Change item</div>
+                    <div class="nav-change-items" id="navChangeItems"></div>
+                    <div class="nav-kind-head" title="Comments and changes of the authors ticked; questions are not filtered">Whose</div>
+                    <div class="nav-authors" id="navAuthors"></div>
+                    <div class="nav-kind-head" title="Comments, changes and questions written or changed since then (their recorded change time); markers and conflicts carry no time and are not filtered">Changed since</div>
+                    <div class="nav-since">
+                        <select id="navSince" title="Only what changed since then">
+                            <option value="">Any time</option>
+                            <option value="1h">The last hour</option>
+                            <option value="today">Today</option>
+                            <option value="24h">The last 24 hours</option>
+                            <option value="7d">The last 7 days</option>
+                            <option value="custom">A chosen time…</option>
+                        </select>
+                        <input type="datetime-local" id="navSinceAt" title="Changed at or after this time" hidden>
+                    </div>
+                </div>
+            </span>
+            <button class="icon-btn" id="navNextBtn" title="Next (of the kinds chosen beside)">
+                <span class="codicon codicon-arrow-down"></span>
+            </button>
+            <span id="navCount" class="search-count" title="Current / targets of the kinds chosen"></span>
+            <button class="icon-btn" id="acceptAllBtn" title="Accept every change in the document">
+                <span class="codicon codicon-check-all"></span>
+            </button>
+            <button class="icon-btn" id="rejectAllBtn" title="Reject every change in the document">
+                <span class="codicon codicon-discard"></span>
+            </button>
+            <span class="nav-kind team-review" id="teamReview" hidden>
+                <button class="nav-kind-btn" id="teamBtn" title="The review team: who wrote what, only one member's, decide a member's changes, the revision history">Team</button>
+                <div class="nav-kind-pop team-pop" id="teamPop" hidden></div>
+            </span>
+            <span id="unresolvedCount" class="search-count unresolved-count" hidden></span>
+            <button class="icon-btn" id="nextUnresolvedBtn" title="Next unresolved: a conflict, an open question or an undecided change" hidden>
+                <span class="codicon codicon-debug-step-over"></span>
+            </button>
+        </div>
+        <!-- File info and search: part of the one action bar, wrapping like the rest -->
+        <div class="file-info">
+            <span class="file-path" id="filePath">No file selected</span>
+            <span class="line-pos" id="linePos" title="Line at the top of the view / lines in the document"></span>
+            <button class="icon-btn" id="docBackBtn" disabled title="Back to where you were in this document">
+                <span class="codicon codicon-chevron-left"></span>
+            </button>
+            <button class="icon-btn" id="docForwardBtn" disabled title="Forward within this document">
+                <span class="codicon codicon-chevron-right"></span>
+            </button>
+            <span class="search-box">
+                <input id="searchInput" class="search-input" type="search" placeholder="Search in document" title="Search in this document (Enter: next, Shift+Enter: previous, Esc: clear)" />
+                <button class="search-clear" id="searchClearBtn" title="Clear search">
+                    <span class="codicon codicon-close"></span>
+                </button>
+            </span>
+            <select id="searchScope" class="search-scope" title="Search in: the whole document, or only the errors (blocks an import could not place)">
+                <option value="all">All</option>
+                <option value="errors">Errors</option>
+            </select>
+            <span id="searchCount" class="search-count"></span>
+            <button class="icon-btn" id="searchPrevBtn" disabled title="Previous match (Shift+Enter)">
+                <span class="codicon codicon-arrow-up"></span>
+            </button>
+            <button class="icon-btn" id="searchNextBtn" disabled title="Next match (Enter)">
+                <span class="codicon codicon-arrow-down"></span>
+            </button>
+        </div>
+    </div>
+
+
+    <!-- The hint "the document has n errors", until the reader scrolls -->
+    <div class="error-hint" id="errorHint" role="button" tabindex="0" hidden></div>
+
+    <!-- Content -->
+    <div class="content-area markdown-body" id="contentArea">
+        <div class="empty-state">
+            <span class="codicon codicon-markdown"></span>
+            <div>Select a document to preview</div>
+        </div>
+    </div>
+
+    <!-- Shown while a change to the document is being saved: nothing can be clicked or typed meanwhile. -->
+    <div id="busyOverlay" class="busy-overlay" hidden>
+        <span class="busy-pill"><span class="codicon codicon-loading codicon-modifier-spin"></span> <span id="busyText">Saving…</span></span>
+    </div>
+
+    <div class="mdb-exchange" id="exchangeDialog" hidden></div>
+    <script src="{{markedUri}}"></script>
+    <script src="{{mermaidUri}}"></script>
+    <script src="{{sharedUri}}/mdOverlay.js"></script>
+    <script src="{{sharedUri}}/mdQuestions.js"></script>
+    <script src="{{baseUri}}/blocks.js"></script>
+    <script src="{{baseUri}}/teamReview.js"></script>
+    <script src="{{baseUri}}/main.js"></script>
+    <script src="{{baseUri}}/askBar.js"></script>
+    <script src="{{sharedUri}}/assistOverlay.js"></script>
+    <script>
+{{pickerScript}}
+    </script>
+</body>
+</html>

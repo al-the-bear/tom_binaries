@@ -1,0 +1,355 @@
+/*
+ * Shared queue-entry CSS — extracted verbatim from queueEntryStyles() in
+ * src/handlers/queueEntryComponent.ts (Phase B.13 webview restructuring).
+ */
+  :root { --bg: var(--vscode-editor-background); --fg: var(--vscode-editor-foreground); --border: var(--vscode-panel-border); --btnBg: var(--vscode-button-background); --btnFg: var(--vscode-button-foreground); }
+  body { font-family: var(--vscode-font-family); font-size: var(--vscode-font-size); color: var(--fg); background: var(--bg); margin: 0; padding: 8px; }
+  h2 { margin: 0 0 8px; font-size: 1.1em; }
+  .toolbar { display: flex; gap: 6px; align-items: center; margin-bottom: 10px; flex-wrap: wrap; }
+  .toolbar button:not(.ctx-btn-icon) { padding: 4px 10px; border: 1px solid var(--border); background: var(--btnBg); color: var(--btnFg); cursor: pointer; border-radius: 3px; font-size: 0.85em; }
+  .toolbar .toggle.active { background: var(--vscode-inputValidation-infoBorder, #007acc); }
+  .queue-list { display: flex; flex-direction: column; gap: 8px; }
+  .queue-item { border: 1px solid var(--border); border-radius: 4px; padding: 8px; position: relative; }
+  .queue-item.sending, .queue-item.chat { border-left: 3px solid var(--vscode-inputValidation-infoBorder, #007acc); }
+  /* Sent items: dim only the header bar so the answer + content stay readable. */
+  .queue-item.sent > .item-header, .queue-item.chat-sent > .item-header { opacity: 0.55; }
+  .queue-item.error { border-left: 3px solid var(--vscode-inputValidation-errorBorder, #f44); }
+  .queue-item.retry { border-left: 3px solid #b39ddb; }
+  /* Held on an unanswered todo decision — amber, the "waiting on you" colour. */
+  .queue-item.decision-needed { border-left: 3px solid #ffb300; }
+  /* Held because its todo waits for one that is not completed — the same amber. */
+  .queue-item.todo-blocked { border-left: 3px solid #ffb300; }
+  /* In the amber header: black, as the header's other text. */
+  .todo-blocked-badge { color: #000; font-size: 10px; }
+  .queue-item.interrupted { border-left: 3px solid #29b6f6; }
+  .item-header { display: flex; align-items: center; margin-bottom: 4px; }
+  .item-meta { font-size: 0.8em; opacity: 0.7; }
+  /* The item header: every text in it 11px (the size of VS Code's view title bars), normal weight, written as it is. */
+  .status-bar { flex: 1; padding: 3px 10px; border-radius: 3px; font-size: 11px; font-weight: normal; color: #000; display: flex; justify-content: space-between; align-items: center; }
+  /* Chips, badges and buttons in the header take the header's size, whatever their own rule or inline style says; the icons keep theirs. */
+  .status-bar span:not(.codicon), .status-bar button:not(.codicon) { font-size: 11px !important; font-weight: normal; }
+  .status-bar.staged { background: #ef9a9a; }
+  .status-bar.pending { background: #4caf50; }
+  .status-bar.sending { background: #4caf50; }
+  .status-bar.sent { background: #bdbdbd; }
+  .status-bar.error { background: #e57373; }
+  /* Rate-limit parked ("Waiting for <reset time>") — a distinct violet so it
+     reads apart from pending green, error red and sent grey. */
+  .status-bar.waiting { background: #b39ddb; }
+  /* Backoff-parked ("Retrying n/7") — same violet as waiting: both are a
+     transient parked-and-will-auto-retry state, distinct from hard error red. */
+  .status-bar.retry { background: #b39ddb; }
+  /* Held on an unanswered todo decision. Amber rather than the parked violet:
+     this one does NOT clear on its own — it waits on the user answering. */
+  .status-bar.decision-needed { background: #ffb300; }
+  .status-bar.todo-blocked { background: #ffb300; }
+  /* Interrupt-for-continuation: held on purpose, replays on resume — cyan so it
+     reads as neither the amber idle nor the purple retry/waiting parks. */
+  .status-bar.interrupted { background: #29b6f6; }
+  /* Queue idle/paused: the current sending item (between iterations) or the
+     next pending item turns amber when nothing is being processed, so a
+     stopped/idle queue reads apart from an actively-running (green) one.
+     Declared after .pending/.sending so it wins by source order on a shared bar. */
+  .status-bar.idle { background: #ffc107; }
+  .status-bar.template-mode { background: var(--vscode-textBlockQuote-background); color: var(--fg); font-weight: normal; }
+  textarea { width: 100%; min-height: 50px; resize: vertical; font-family: var(--vscode-editor-font-family); font-size: var(--vscode-editor-font-size); background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--border); padding: 4px; box-sizing: border-box; }
+  .empty { text-align: center; opacity: 0.5; padding: 20px; }
+  .context-bar { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; padding: 6px 8px; background: var(--vscode-textBlockQuote-background); border-radius: 4px; font-size: 0.85em; }
+  .context-summary { flex: 1; display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: flex-start; min-width: 0; }
+  /* The values are shown whole, on one line: no width limit, no ellipsis (the bar wraps between fields). */
+  .context-summary .ctx-field { display: inline-flex; flex-direction: column; flex: 0 0 auto; }
+  .context-summary .ctx-label { font-size: 0.85em; opacity: 0.7; white-space: nowrap; }
+  .context-summary .ctx-value { white-space: nowrap; }
+  .context-summary .ctx-link { color: var(--vscode-textLink-foreground); text-decoration: underline; cursor: pointer; }
+  .context-summary .ctx-link:hover { color: var(--vscode-textLink-activeForeground); }
+  .ctx-btn { padding: 3px 10px; border: 1px solid var(--border); background: var(--vscode-button-secondaryBackground); color: var(--vscode-button-secondaryForeground); cursor: pointer; border-radius: 3px; font-size: 0.8em; white-space: nowrap; }
+  .ctx-btn-icon { padding: 2px 4px; border: none; background: transparent; color: var(--fg); cursor: pointer; border-radius: 3px; font-size: 0.85em; opacity: 0.7; }
+  .ctx-btn-icon:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground); }
+  /* Night mode on (the Prompt Queue headline): the moon lit. */
+  .night-mode-btn.active { background: var(--vscode-inputOption-activeBackground, rgba(0,127,212,0.4)); color: var(--vscode-inputOption-activeForeground, var(--fg)); }
+  /* Two icons of the same size side by side, as the @CHAT action bar's queue buttons. */
+  .ctx-btn-double { display: inline-flex; gap: 0; align-items: center; }
+  /* gsel22: label-less choice buttons (the model links above the queue) and the quest / workspace icon groups.
+     The run's defaults bar is labelled like the run's context bar above it (same height and structure). */
+  .model-choice { color: var(--vscode-textLink-foreground); text-decoration: underline; cursor: pointer; white-space: nowrap; }
+  .model-choice:hover { color: var(--vscode-textLink-activeForeground); }
+  .model-choice .codicon { font-size: 0.95em; vertical-align: -2px; text-decoration: none; opacity: 0.8; }
+  .aspect-level-group { display: inline-flex; gap: 0; padding-left: 6px; margin-left: 2px; border-left: 1px solid var(--border); }
+  /* Answer expand/collapse toggle: full opacity, with hover affordance. */
+  .answer-toggle-icon { opacity: 1 !important; padding: 2px 4px; border-radius: 3px; }
+  .answer-toggle-icon:hover { background: var(--vscode-toolbar-hoverBackground); }
+  .qe-md-btns { display: inline-flex; gap: 1px; }
+  .qe-md-btns .icon-btn { padding: 0 2px; min-width: 0; height: 16px; line-height: 16px; }
+  .qe-md-btns .codicon { font-size: 12px; }
+  .add-form { border: 1px solid var(--border); border-radius: 4px; padding: 10px; margin-bottom: 10px; display: none; }
+  .add-form.visible { display: block; }
+  .add-form label { font-size: 0.85em; font-weight: 600; display: block; margin: 6px 0 2px; }
+  .add-form textarea { width: 100%; min-height: 50px; resize: vertical; font-family: var(--vscode-editor-font-family); font-size: var(--vscode-editor-font-size); background: var(--vscode-input-background); color: var(--vscode-input-foreground); border: 1px solid var(--border); padding: 4px; box-sizing: border-box; }
+  .add-options { display: flex; gap: 4px; flex-wrap: wrap; align-items: center; margin-top: 6px; font-size: 0.85em; }
+  .add-options label { font-weight: 600; }
+  .add-options select, .add-options input[type="number"] { background: var(--vscode-dropdown-background); color: var(--vscode-dropdown-foreground); border: 1px solid var(--border); padding: 2px 6px; font-size: 0.9em; border-radius: 3px; }
+  .add-form-actions { display: flex; gap: 6px; margin-top: 8px; align-items: center; }
+  .add-form-actions button { padding: 4px 14px; border: 1px solid var(--border); cursor: pointer; border-radius: 3px; font-size: 0.85em; }
+  .add-feedback { font-size: 0.8em; margin-left: 8px; transition: opacity 0.3s; }
+  .add-feedback.success { color: var(--vscode-charts-green, #388a34); }
+  .add-feedback.error { color: var(--vscode-charts-red, #f44); }
+  .followup-block { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .followup-block.indented { margin-left: 16px; }
+  .followup-actions { display: flex; flex-wrap: wrap; gap: 6px; align-items: flex-start; margin-top: 4px; }
+  .followup-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; }
+  .followup-actions .followup-row { margin-top: 0; flex-wrap: wrap; }
+  .followup-row textarea { min-height: 44px; }
+  .followup-list { display: flex; flex-direction: column; gap: 6px; }
+  .followup-item { border: 1px solid var(--border); border-radius: 3px; padding: 6px; }
+  .followup-item-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8em; opacity: 0.8; margin-bottom: 4px; }
+  .followup-tools { display: flex; gap: 3px; align-items: center; }
+  .status-left { display:flex; align-items:center; gap:6px; }
+  .status-icons { display:flex; align-items:center; gap:3px; }
+  .details-hidden { display:none; }
+  .mainprompt-content.is-active { font-weight: 700; }
+  .preprompt-block { margin-top: 8px; border-top: 1px solid var(--border); padding-top: 8px; }
+  .preprompt-block.indented { margin-left: 16px; }
+  .preprompt-list { display: flex; flex-direction: column; gap: 6px; }
+  .preprompt-item { border: 1px solid var(--border); border-radius: 3px; padding: 6px; }
+  .preprompt-item-head { display: flex; justify-content: space-between; align-items: center; font-size: 0.8em; opacity: 0.8; margin-bottom: 4px; }
+  .preprompt-item.is-active { border-color: var(--vscode-focusBorder, #007acc); }
+  .preprompt-item.is-active .preprompt-item-head { opacity: 1; font-weight: 700; }
+  .preprompt-item.is-active .preprompt-content { font-weight: 700; }
+  .template-row { display: flex; gap: 6px; align-items: center; margin-top: 6px; font-size: 0.85em; flex-wrap: wrap; }
+  .repeat-affix-row { display: flex; flex-direction: column; gap: 4px; margin-top: 6px; }
+  .repeat-affix-row textarea { min-height: 42px; }
+  .followup-item.is-active { border-color: var(--vscode-focusBorder, #007acc); }
+  .followup-item.is-active .followup-item-head { opacity: 1; font-weight: 700; }
+  .followup-item.is-active .followup-content { font-weight: 700; }
+  /* Yellow interruption chip — rate-limit / quota / overload / cancelled /
+     mid-stream interrupt. Distinct from the red .queue-item.error border so
+     the user can tell a recoverable send apart from a hard failure. */
+  .queue-item.warned { border-left: 3px solid var(--vscode-inputValidation-warningBorder, #e9a700); }
+  /* The running prompt waits for the user's reply (a question or an approval is open). */
+  .queue-item.waiting-for-user { border-left: 3px solid #d18616; background: rgba(209, 134, 22, 0.14); }
+  .waiting-user-badge { background: #d18616; color: #fff; padding: 1px 5px; border-radius: 3px; font-size: 10px; }
+  .open-question-btn { background: #d18616; color: #fff; border: none; padding: 1px 7px; border-radius: 3px; font-size: 10px; cursor: pointer; }
+  .open-question-btn:hover { filter: brightness(1.15); }
+  .bg-wait { margin: 4px 0 2px; padding: 4px 8px; border-left: 3px solid #d18616; background: rgba(209,134,22,0.08); font-size: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+  .bg-wait-badge { font-weight: 600; }
+  .bg-wait-help, .bg-wait-btn { font-size: 10px; padding: 1px 7px; border-radius: 3px; border: 1px solid #d18616; background: transparent; color: var(--vscode-foreground); cursor: pointer; }
+  .bg-wait-btn.stop { border-color: #e5534b; }
+  .bg-wait-btn:disabled { opacity: 0.5; cursor: default; }
+  .bg-wait-list { flex-basis: 100%; margin-top: 4px; }
+  .bg-wait-task { margin: 2px 0; }
+  .bg-wait-task-id { opacity: 0.7; }
+  .bg-wait-task-cmd, .bg-wait-task-out { margin-left: 12px; opacity: 0.85; }
+  .rep-answer-chip.bg-left { border-color: #e5534b; color: #e5534b; }
+  .rep-answer-chip.bg-left.active { background: #e5534b; color: #fff; }
+  .bg-left-note { font-size: 10px; color: #e5534b; }
+  .needs-attention-badge { background: #e5534b; color: #fff; padding: 1px 5px; border-radius: 3px; font-size: 10px; }
+  .rep-cont-mark { margin-left: 4px; font-size: 9px; opacity: 0.8; border-left: 1px solid currentColor; padding-left: 4px; }
+  .rep-profile-mark { margin-left: 4px; font-size: 9px; opacity: 0.75; border-left: 1px solid currentColor; padding-left: 4px; font-style: italic; }
+  .earlier-answers { margin-top: 4px; font-size: 0.95em; opacity: 0.85; }
+  .earlier-answers summary { cursor: pointer; }
+  .earlier-answer { margin: 4px 0 4px 10px; padding-left: 6px; border-left: 2px solid var(--vscode-panel-border, #888); }
+  .earlier-answer-head { font-size: 10px; opacity: 0.7; }
+  .warning-chip { display: inline-flex; align-items: center; gap: 4px; margin-top: 6px;
+    padding: 4px 8px; border-radius: 4px; font-size: 0.8em; font-weight: 600;
+    background: rgba(233, 167, 0, 0.15); color: var(--vscode-inputValidation-warningBorder, #e9a700);
+    border: 1px solid rgba(233, 167, 0, 0.35); }
+  .warning-chip .codicon { font-size: 13px; }
+  
+
+/* An item sent by another quest's window, or the done-notification of an item. */
+.queue-from-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: rgba(0, 0, 0, 0.15);
+  font-size: 0.85em;
+}
+
+/* The profile of an item, in its header: its own as a chip, none of its own as an icon button. */
+.queue-profile-chip {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 5px;
+  border-radius: 3px;
+  background: #4a9eff;
+  color: #fff;
+  text-transform: none;
+}
+.queue-profile-chip.pickable, .queue-profile-btn { cursor: pointer; }
+.queue-profile-chip.pickable:hover { filter: brightness(1.12); }
+.queue-profile-btn { color: #000; }
+.queue-profile-btn:hover { opacity: 0.7; }
+
+/* The done-notification section under an item's prompt. */
+.done-notification {
+  margin: 4px 0;
+  font-size: 0.9em;
+}
+.done-notification summary {
+  cursor: pointer;
+  opacity: 0.85;
+}
+.done-notification.disabled .done-notification-input,
+.done-notification.disabled .done-notification-text {
+  opacity: 0.5;
+}
+.done-notification-input {
+  width: 100%;
+  min-height: 3em;
+}
+  /* A chat send (status chat / chat-sent): drawn like every item, set apart by its headline colour only. */
+  .status-bar.chat-kind { background: #e1bee7; }
+  .status-bar.chat-kind.running { background: #ce93d8; }
+  .chat-source-chip { font-weight: normal; text-transform: none; }
+  /* A control item (vscimpb187): never sent to a model; its status colours stay, an amber edge and stripe set it apart. */
+  .queue-item.control-item { border-left: 4px solid #c27b00; }
+  .status-bar.control-kind { background-image: repeating-linear-gradient(135deg, transparent 0 8px, rgba(194, 123, 0, 0.18) 8px 16px); }
+  .control-badge { background: #c27b00; color: #fff; padding: 1px 5px; border-radius: 3px; font-size: 10px; font-weight: bold; }
+  .control-continue {
+  margin-left: 4px;
+  padding: 0 6px;
+  font-size: 11px;
+  cursor: pointer;
+}
+.control-wait { font-size: 10px; font-style: italic; margin-left: 4px; }
+  /* A repeated item's answers, one chip per repetition (the todo id or the repetition number). */
+  .rep-answer-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 6px; }
+  .rep-answer-chip { font-size: 10px; padding: 1px 6px; border-radius: 9px; border: 1px solid #4a9eff; background: transparent; color: var(--vscode-foreground); cursor: pointer; }
+  .rep-answer-chip.active { background: #4a9eff; color: #fff; }
+  /* A walk's stage (walkstages1): group start, finished: <todo>, group end, review. */
+  .rep-answer-chip.stage-chip { border-style: dashed; font-style: italic; }
+
+/* The process run an item belongs to (vscimpb45): another run marked, `default` muted. */
+/* The run chip (the todo chip's look); a staged or pending item's opens the run picker. */
+.queue-run-chip.movable { cursor: pointer; }
+.queue-run-chip.movable:hover { background: rgba(0, 0, 0, 0.28); }
+/* Group by run: a heading per run, chat sends last. */
+/* The Prompt Queue editor: the headline, the shared models and the run tabs stay; the run's part below scrolls. */
+body.queue-editor-page { height: 100vh; box-sizing: border-box; display: flex; flex-direction: column; overflow: hidden; }
+body.queue-editor-page > * { flex: 0 0 auto; }
+body.queue-editor-page > .queue-scroll { flex: 1 1 auto; min-height: 0; overflow-y: auto; padding-top: 8px; }
+.run-tabs { display: flex; flex-wrap: wrap; gap: 2px; margin: 6px 0 0; border-bottom: 1px solid var(--vscode-panel-border); }
+.run-tab { display: inline-flex; align-items: center; gap: 4px; padding: 3px 10px; font-size: 0.9em; border: 1px solid transparent; border-bottom: none; border-radius: 4px 4px 0 0; background: transparent; color: var(--vscode-foreground); cursor: pointer; opacity: 0.8; }
+.run-tab:hover { opacity: 1; background: var(--vscode-toolbar-hoverBackground); }
+.run-tab.active { opacity: 1; border-color: var(--vscode-panel-border); background: var(--vscode-editor-background); font-weight: 600; margin-bottom: -1px; }
+.run-tab .muted { font-weight: normal; opacity: 0.7; }
+.run-tab-count { font-size: 0.85em; padding: 0 5px; border-radius: 8px; background: var(--vscode-badge-background); color: var(--vscode-badge-foreground); }
+.run-tab-sending .codicon { color: var(--vscode-charts-green, #3fb950); }
+.run-tab-waiting .codicon { color: var(--vscode-charts-blue, #3794ff); }
+.run-tab-paused .codicon { color: var(--vscode-charts-yellow, #d29922); }
+.run-tab-wrap { display: inline-flex; align-items: flex-end; }
+/* A deleted run's tab (vscimpb86): muted, with a remove button beside it. */
+.run-tab-orphaned { opacity: 0.55; font-style: italic; }
+.run-tab-orphaned.active { opacity: 0.8; }
+.run-tab-remove { background: transparent; border: none; color: var(--vscode-foreground); opacity: 0.6; cursor: pointer; padding: 3px 4px; }
+.run-tab-remove:hover { opacity: 1; color: var(--vscode-errorForeground); }
+
+/* A turn waiting in tomAi_waitFor (renderWaitFor). */
+.wait-for { margin: 2px 0; padding: 4px 8px; border-left: 3px solid #3794ff; background: rgba(55,148,255,0.08); font-size: 11px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.wait-for-badge { font-weight: 600; }
+.wait-for-btn { font-size: 10px; padding: 1px 7px; border-radius: 3px; border: 1px solid #3794ff; background: transparent; color: var(--vscode-foreground); cursor: pointer; }
+
+/* Where the done notification goes, and whether it waits in another quest's inbox (vscimpb71). */
+.done-notification-target { display: flex; align-items: center; gap: 6px; margin-top: 4px; font-size: 0.9em; flex-wrap: wrap; }
+.done-notification-target .icon-btn { display: inline-flex; align-items: center; gap: 4px; }
+.done-notification-posted { opacity: 0.85; }
+.done-notification-posted.waiting { color: var(--vscode-editorWarning-foreground, #b58900); }
+
+/* The item headline's type icon is a button: opens the live trail of the item's session. */
+.queue-live-trail-btn { background: none; border: none; padding: 0; margin: 0; cursor: pointer; line-height: 1; }
+.queue-live-trail-btn:hover .codicon { opacity: 0.7; }
+
+/* A GROUP item's members (vscimpb129): → being sent, ✓ sent, a checkbox for the others. */
+.group-members { margin: 4px 0; padding: 4px 6px; border: 1px solid var(--vscode-panel-border, #8884); border-radius: 3px; font-size: 0.85em; }
+.group-members .gm-head { font-weight: 600; margin-bottom: 2px; }
+.group-members .gm-row { display: flex; align-items: center; gap: 6px; padding: 1px 0; }
+.group-members .gm-mark { min-width: 1.2em; }
+.group-members .gm-sending .gm-mark { color: var(--vscode-charts-blue, #3794ff); font-weight: 700; }
+.group-members .gm-sent .gm-mark { color: var(--vscode-charts-green, #89d185); white-space: nowrap; }
+.group-members .gm-sent .gm-mark.gm-attention { color: var(--vscode-charts-yellow, #cca700); }
+.group-members .gm-id { font-family: var(--vscode-editor-font-family, monospace); }
+.group-members .gm-status { opacity: 0.75; }
+.group-members .gm-title { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.group-members .gm-chosen .gm-id { font-style: italic; }
+.group-members .gm-bar { display: flex; gap: 6px; margin-top: 4px; }
+
+/* Writing to a waiting turn from the item, and the item's ask panel (vscimpb173). */
+.wait-msg-btn, .item-ask-btn { font-size: 10px; padding: 1px 7px; border-radius: 3px; border: 1px solid var(--vscode-button-border, var(--vscode-contrastBorder, #6b6b6b)); background: transparent; color: var(--vscode-foreground); cursor: pointer; }
+.wait-msg-btn.primary, .item-ask-btn.primary { background: var(--vscode-button-background); color: var(--vscode-button-foreground); border-color: var(--vscode-button-background); }
+.wait-msg-box { flex-basis: 100%; margin-top: 4px; }
+.wait-msg-text, .item-ask-text { width: 100%; box-sizing: border-box; font-family: var(--vscode-font-family); font-size: 12px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); border-radius: 3px; padding: 4px 6px; resize: vertical; }
+.wait-msg-bar, .item-ask-bar { margin-top: 3px; display: flex; flex-wrap: wrap; gap: 4px; }
+.wait-msgs { flex-basis: 100%; margin-top: 4px; font-weight: normal; }
+.wait-msgs-alone { margin: 2px 0; padding: 4px 8px; border-left: 3px solid var(--vscode-descriptionForeground); font-size: 11px; }
+.wait-msg { margin: 3px 0; padding-left: 6px; border-left: 2px solid var(--vscode-descriptionForeground); }
+.wait-msg-head { opacity: 0.75; }
+.wait-msg-body, .wait-msg-answer { white-space: pre-wrap; }
+.wait-msg-answer { margin-top: 2px; opacity: 0.9; }
+.wait-msg-answer-head { font-weight: 600; }
+.item-ask { margin: 2px 0; padding: 4px 8px; border-left: 3px solid #b180d7; background: rgba(177,128,215,0.08); font-size: 11px; }
+.item-ask-head { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.item-ask-badge { font-weight: 600; }
+.item-ask-questions { margin: 4px 0; padding-left: 20px; white-space: pre-wrap; }
+.item-ask-questions li { margin: 2px 0; }
+.item-ask-choice-row { margin-top: 2px; display: flex; flex-wrap: wrap; gap: 4px; }
+.item-ask-choice { font-size: 10px; padding: 1px 7px; border-radius: 10px; border: 1px solid #b180d7; background: transparent; color: var(--vscode-foreground); cursor: pointer; }
+.item-ask-choice.selected { background: #b180d7; color: #fff; }
+.item-ask-hint { opacity: 0.8; margin: 2px 0; }
+.item-ask-picks { display: flex; flex-direction: column; margin: 2px 0; }
+.item-ask-other { width: 100%; box-sizing: border-box; font-size: 12px; color: var(--vscode-input-foreground); background: var(--vscode-input-background); border: 1px solid var(--vscode-input-border, transparent); border-radius: 3px; padding: 2px 6px; }
+
+/* A soft interrupt waiting for its hold point (or holding): its line and the two buttons. */
+.soft-interrupt-panel { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 4px 0; padding: 4px 8px; border: 1px solid #29b6f6; border-radius: 3px; font-size: 11px; }
+.soft-interrupt-line { flex: 1 1 auto; }
+.soft-interrupt-actions { display: inline-flex; gap: 4px; }
+
+/* The queue editor's Move items to another run overlay. */
+.move-items-overlay { position: fixed; inset: 0; z-index: 50; background: rgba(0,0,0,0.45); display: flex; align-items: flex-start; justify-content: center; padding: 24px 12px; }
+.move-items-box { background: var(--vscode-editorWidget-background); color: var(--vscode-editorWidget-foreground); border: 1px solid var(--vscode-editorWidget-border, var(--vscode-panel-border)); border-radius: 4px; box-shadow: 0 4px 16px var(--vscode-widget-shadow, rgba(0,0,0,0.4)); width: min(900px, 100%); max-height: calc(100vh - 48px); display: flex; flex-direction: column; }
+.move-items-head, .move-items-foot { display: flex; align-items: center; gap: 8px; padding: 8px 10px; flex-wrap: wrap; }
+.move-items-head { border-bottom: 1px solid var(--vscode-panel-border); font-weight: 600; }
+.move-items-head .grow, .move-items-foot .grow { flex: 1 1 auto; }
+.move-items-foot { border-top: 1px solid var(--vscode-panel-border); }
+.move-items-list { overflow: auto; padding: 4px 10px; }
+.move-item { display: flex; gap: 8px; align-items: flex-start; padding: 6px 0; border-bottom: 1px solid var(--vscode-panel-border); }
+.move-item.disabled { opacity: 0.55; }
+.move-item-body { flex: 1 1 auto; min-width: 0; }
+.move-item-meta { font-size: 0.85em; color: var(--vscode-descriptionForeground); display: flex; gap: 8px; flex-wrap: wrap; }
+.move-item-peek { margin: 3px 0 0; font-family: var(--vscode-editor-font-family); font-size: 0.85em; white-space: pre-wrap; word-break: break-word; max-height: 4.2em; overflow: hidden; cursor: pointer; border-left: 2px solid var(--vscode-panel-border); padding-left: 6px; }
+.move-item-peek.open { max-height: 24em; overflow: auto; }
+.move-items-note { font-size: 0.85em; color: var(--vscode-descriptionForeground); }
+/* Todo ids link to the @TOM TODO panel (pefix6, media/shared/todoLinks.js): underlined in the link colour; on the
+   coloured header bars and badges in their own colour, underlined. */
+.todo-id-link { color: var(--vscode-textLink-foreground); text-decoration: underline; cursor: pointer; }
+.todo-id-link:hover { color: var(--vscode-textLink-activeForeground, var(--vscode-textLink-foreground)); }
+.status-bar .todo-id-link, .todo-blocked-badge .todo-id-link, .queue-todo-chip .todo-id-link { color: inherit; }
+
+  /* The workspace silence (vscimpb187): a banner above the items while a control item keeps the workspace silenced. */
+  .silence-banner { display: flex; align-items: center; gap: 8px; margin: 6px 0; padding: 8px 12px; border-radius: 4px; background: #6a4c93; color: #fff; font-size: 0.9em; font-weight: 600; }
+  .silence-banner button { margin-left: auto; }
+
+/* A file name in the inline answer preview (vscimpb207): opens the file, as in the answer overlay. */
+.answer-preview a.answer-file-link { color: var(--vscode-textLink-foreground); text-decoration: underline; cursor: pointer; }
+
+/* The Prompt Queue editor's Hidden runs and Release lanes buttons and their tabs (02_cex1) */
+.run-view-toggles { margin-left: auto; display: inline-flex; gap: 2px; }
+.run-view-toggles .ctx-btn-icon.pressed { background: var(--vscode-toolbar-activeBackground, var(--vscode-button-secondaryBackground)); }
+.run-tab-group { font-size: 0.85em; opacity: 0.75; margin: 0 2px 0 8px; align-self: center; }
+.run-tab-wrap.run-tab-hidden .run-tab { font-style: italic; opacity: 0.8; }
+
+/* A process item's nested display (04_cex5, renderProcessTree). */
+.process-tree { margin: 4px 0 6px; padding: 4px 6px; border-left: 2px solid var(--vscode-charts-blue); }
+.process-tree .pt-header { margin-bottom: 2px; }
+.process-tree .pt-hold-line { color: var(--vscode-editorWarning-foreground); }
+.process-tree .pt-path { opacity: 0.85; font-size: 0.92em; }
+.process-tree .pt-children { margin-left: 14px; }
+.process-tree .pt-node { margin: 1px 0; }
+.process-tree .pt-kind { font-size: 0.8em; text-transform: uppercase; opacity: 0.7; }
+.process-tree .pt-status, .process-tree .pt-note, .process-tree .pt-count { font-size: 0.85em; opacity: 0.75; }
+.process-tree .pt-current > summary, .process-tree .pt-current.pt-leaf { font-weight: 600; }
+.process-tree .pt-future { opacity: 0.45; }
+.process-tree .pt-hold, .process-tree .pt-k-hold-member { color: var(--vscode-editorWarning-foreground); }
+.process-tree .pt-prompt { padding: 0 2px; }
+.process-tree .pt-settings { font-size: 0.9em; opacity: 0.85; }

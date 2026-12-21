@@ -1,0 +1,130 @@
+/* The cards of an open interaction (media/shared/interactionCards.js), as the Q&A editor shows them. */
+.ask-title {
+    margin: 0 0 6px;
+    font-size: 1.2em;
+    font-weight: 600;
+}
+
+.ask-hint {
+    margin: 0 0 14px;
+    color: var(--vscode-descriptionForeground);
+    line-height: 1.4;
+}
+
+.ask-questions {
+    margin: 0 0 16px;
+    padding-left: 1.4em;
+}
+
+.ask-questions li {
+    margin: 0 0 8px;
+    line-height: 1.45;
+    white-space: pre-wrap;
+}
+
+.ask-answer {
+    width: 100%;
+    box-sizing: border-box;
+    resize: vertical;
+    min-height: 140px;
+    padding: 8px 10px;
+    color: var(--vscode-input-foreground);
+    background: var(--vscode-input-background);
+    border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, transparent));
+    border-radius: 4px;
+    font-family: var(--vscode-editor-font-family, var(--vscode-font-family));
+    font-size: 1em;
+    line-height: 1.45;
+}
+
+.ask-answer:focus {
+    outline: 1px solid var(--vscode-focusBorder);
+    outline-offset: -1px;
+}
+
+.ask-bar {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 14px;
+}
+
+.ask-bar .spacer {
+    flex: 1 1 auto;
+}
+
+.ask-timer {
+    color: var(--vscode-descriptionForeground);
+    font-variant-numeric: tabular-nums;
+}
+
+.ask-timer.expired {
+    color: var(--vscode-errorForeground);
+}
+
+button.primary {
+    padding: 6px 16px;
+    color: var(--vscode-button-foreground);
+    background: var(--vscode-button-background);
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+button.primary:hover {
+    background: var(--vscode-button-hoverBackground);
+}
+
+button.primary:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+/* Choices (utils/askChoices.ts): buttons in a question or under it. */
+.ask-choice {
+    margin: 0 4px;
+    padding: 2px 10px;
+    border: 1px solid var(--vscode-button-border, transparent);
+    background: var(--vscode-button-secondaryBackground);
+    color: var(--vscode-button-secondaryForeground);
+    border-radius: 2px;
+    cursor: pointer;
+}
+.ask-choice-move, .ask-choice-branch, .ask-choice-subprocess { border-color: var(--vscode-focusBorder); }
+.ask-choice.chosen { background: var(--vscode-button-background); color: var(--vscode-button-foreground); }
+.ask-choice:disabled { cursor: default; opacity: 0.7; }
+.ask-choice-row { margin-top: 6px; display: flex; flex-wrap: wrap; gap: 6px; }
+.ask-choice-row .ask-choice { margin: 0; }
+/* An answer choice selected for its question (sent with Send answers). */
+.ask-choice.selected {
+    background: var(--vscode-button-background);
+    color: var(--vscode-button-foreground);
+    border-color: var(--vscode-focusBorder);
+    font-weight: 600;
+}
+.ask-choice.selected::before { content: '✓ '; }
+/* A question's own words, beside its answer choices. */
+.ask-note {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    margin-top: 6px;
+    resize: vertical;
+    padding: 4px 8px;
+    font-family: inherit;
+    font-size: inherit;
+    color: var(--vscode-input-foreground);
+    background: var(--vscode-input-background);
+    border: 1px solid var(--vscode-input-border, var(--vscode-panel-border, transparent));
+    border-radius: 2px;
+}
+.ask-note:focus { outline: 1px solid var(--vscode-focusBorder); outline-offset: -1px; }
+
+/* The user-input panel: one tab per run (vscimpb81), the run's interactions as cards. */
+.ui-card { border: 1px solid var(--vscode-panel-border, #444); border-radius: 4px; padding: 12px 14px; margin: 0 0 12px; }
+.ui-run-line { color: var(--vscode-descriptionForeground); font-size: 0.9em; margin: 0 0 8px; }
+.ui-pre { white-space: pre-wrap; word-break: break-word; background: var(--vscode-textCodeBlock-background); padding: 8px; border-radius: 3px; max-height: 320px; overflow: auto; }
+.ui-picker-item { display: block; margin: 3px 0; }
+.ui-picker-other { width: 100%; box-sizing: border-box; margin: 6px 0; }
+button.danger { border-color: var(--vscode-errorForeground, #e5534b); }

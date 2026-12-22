@@ -1,0 +1,8 @@
+{
+  "compiler": {
+    "fingerprint": "cbceecf1548f0506059748ceb08d52e91b0be1461e9cc8c8bea325a523a472ee",
+    "outputs": [
+      "win32-x64/testkit.exe"
+    ]
+  }
+}

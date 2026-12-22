@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "fingerprint": "df9d93473341c0834366252cbbf76891e8c39d26a96403aa4f45e78fd4aa5f7f",
+    "outputs": [
+      "win32-x64/reflector.exe",
+      "win32-x64/reflection_analyzer.exe"
+    ]
+  }
+}

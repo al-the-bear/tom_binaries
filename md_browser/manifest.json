@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "bundleVersion": "1.20261221.2326+45c7c7fc6776",
+  "bundleVersion": "1.20261222.201+e6d2e7e9e481",
   "protocolVersion": 1,
-  "sourceCommit": "6ea3c476fddddb341348ba5969cba0f055f59353",
-  "sourceDate": "2026-12-21T23:26:43Z",
+  "sourceCommit": "3e6f5f60ebc8b03ac38e88c2a0f344b03be15183",
+  "sourceDate": "2026-12-22T02:01:31Z",
   "vendored": {
     "marked": "14.1.4",
     "mermaid": "11.14.0",
@@ -15,12 +15,12 @@
     "cspSource",
     "nonce"
   ],
-  "contentHash": "45c7c7fc6776908a5e8ec08b1e161d0e5b8baf578ae57b56a615f37266138c27",
+  "contentHash": "e6d2e7e9e4810868dea0ecbbbcea6b905ee9241ecaa5e86c3e13c0b3a8def80a",
   "files": [
     {
       "path": "PROTOCOL.md",
-      "size": 23864,
-      "sha256": "7df6a94e5852a3feec770739fd7cffa9a32e203598cfc617847eba5ffc4f644c"
+      "size": 26363,
+      "sha256": "eaa2a675f95b60961062ec63c3652c0e8a5fa09a8517bfd6be7ab8372d47e679"
     },
     {
       "path": "README.md",
@@ -49,13 +49,13 @@
     },
     {
       "path": "page/main.js",
-      "size": 290236,
-      "sha256": "8bf77a89f98b2a065563c98ceb1f22602973a9f234c622c4ad67a4f09e690399"
+      "size": 299584,
+      "sha256": "a3a7e4c3064bdcaf3d363f53c88bd350b0ecdcf39ea8c170555b4604dce1de27"
     },
     {
       "path": "page/style.css",
-      "size": 47661,
-      "sha256": "cb8fb84fb4d8069f59850aa1422ffb85fd1465b0cbcee2241860d618055755bb"
+      "size": 48181,
+      "sha256": "24fc51e40c65372925f5dad7ba3b68a1540be49039f9b1ac775f55812dcab7d5"
     },
     {
       "path": "page/teamReview.js",
@@ -79,8 +79,8 @@
     },
     {
       "path": "protocol.json",
-      "size": 1934,
-      "sha256": "06d0f2eac59973186109b345fbcdc1e6591bfe5115eca4513673cc5b6d2541c1"
+      "size": 2080,
+      "sha256": "4665da24b680b40ffcd7dfa7496b5aaa582324aa953ca6b9096ad0f5adb89a74"
     },
     {
       "path": "shared/accordion.css",

@@ -8,7 +8,8 @@
     "askBar",
     "navigation",
     "readableExchange",
-    "sectionHistory"
+    "sectionHistory",
+    "reviewNavigation"
   ],
   "pickerPrefix": "mdBrowser",
   "pageMessages": {
@@ -43,7 +44,9 @@
     "readableExport": "readableExchange",
     "readableImport": "readableExchange",
     "readableImportApply": "readableExchange",
-    "sectionHistory": "sectionHistory"
+    "sectionHistory": "sectionHistory",
+    "headingInView": "reviewNavigation",
+    "documentChanged": "reviewNavigation"
   },
   "hostMessages": {
     "mdContent": "core",
@@ -63,6 +66,7 @@
     "mdBrowserFiles": "navigation",
     "mdBrowserBrowsedFile": "navigation",
     "readableImportPreview": "readableExchange",
-    "sectionHistoryAnswer": "sectionHistory"
+    "sectionHistoryAnswer": "sectionHistory",
+    "revealItem": "reviewNavigation"
   }
 }

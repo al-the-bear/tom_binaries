@@ -1,0 +1,8 @@
+{
+  "compiler": {
+    "fingerprint": "05ffb525bac416717440dcf9d0fc4497b542ce1caf67cd11ecd12c2062d70669",
+    "outputs": [
+      "darwin-arm64/process_monitor"
+    ]
+  }
+}

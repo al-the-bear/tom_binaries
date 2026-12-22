@@ -1,0 +1,9 @@
+{
+  "compiler": {
+    "fingerprint": "21a521e1f4001eb1941ed9f29f1ffa2a74192b44b3642ef9abfae340f810d061",
+    "outputs": [
+      "linux-x64/reflector",
+      "linux-x64/reflection_analyzer"
+    ]
+  }
+}

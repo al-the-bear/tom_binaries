@@ -1,9 +1,9 @@
 {
   "format": 1,
-  "bundleVersion": "1.20261222.201+e6d2e7e9e481",
+  "bundleVersion": "1.20261222.343+08a252696a55",
   "protocolVersion": 1,
-  "sourceCommit": "3e6f5f60ebc8b03ac38e88c2a0f344b03be15183",
-  "sourceDate": "2026-12-22T02:01:31Z",
+  "sourceCommit": "686a0b4da936b3aad09dd27d32c69e784c179d65",
+  "sourceDate": "2026-12-22T03:43:43Z",
   "vendored": {
     "marked": "14.1.4",
     "mermaid": "11.14.0",
@@ -15,12 +15,12 @@
     "cspSource",
     "nonce"
   ],
-  "contentHash": "e6d2e7e9e4810868dea0ecbbbcea6b905ee9241ecaa5e86c3e13c0b3a8def80a",
+  "contentHash": "08a252696a552cfe3888ed3454c0415280128ded9f197e86efab06d5a2a8f230",
   "files": [
     {
       "path": "PROTOCOL.md",
-      "size": 26363,
-      "sha256": "eaa2a675f95b60961062ec63c3652c0e8a5fa09a8517bfd6be7ab8372d47e679"
+      "size": 26542,
+      "sha256": "c5a3ef400f823ecd1cbf6061854fe36a96782c01b6629a1a80bcf269738300be"
     },
     {
       "path": "README.md",
@@ -49,8 +49,8 @@
     },
     {
       "path": "page/main.js",
-      "size": 299584,
-      "sha256": "a3a7e4c3064bdcaf3d363f53c88bd350b0ecdcf39ea8c170555b4604dce1de27"
+      "size": 299608,
+      "sha256": "5c96771e09f6a89f900457f2f3d48dbb5a2f1f181e5b7ff69e3a0ae667d4fe9a"
     },
     {
       "path": "page/style.css",

@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/distributed/tom_process_monitor_tool",
-  "buildkit": "1.66.0",
-  "fingerprint": "68f7ec775a034faf0be1fe2128a518db4760166f1ab325a8fc46e30b7dfcf80f",
-  "builtAt": "2026-12-22T15:38:15.709550Z",
-  "size": 8568320,
-  "sha256": "8bf649742162356a4361c27560766195444ee5bc913079c17c7b88d13ab202e3"
+  "buildkit": "1.71.0",
+  "fingerprint": "cafff402a6799d7163b0adb4cfbc78b2c0439684c75ad10c0ee82375e7fca265",
+  "builtAt": "2026-12-23T06:54:37.742043Z",
+  "size": 8635392,
+  "sha256": "57f221085c0c8926cbe8caf808af7edd00c95ed22ebb8d79c49e50f9fcfd7882"
 }

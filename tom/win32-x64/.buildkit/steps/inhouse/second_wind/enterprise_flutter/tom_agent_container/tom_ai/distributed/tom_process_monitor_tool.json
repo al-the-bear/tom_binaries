@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "68f7ec775a034faf0be1fe2128a518db4760166f1ab325a8fc46e30b7dfcf80f",
+    "fingerprint": "cafff402a6799d7163b0adb4cfbc78b2c0439684c75ad10c0ee82375e7fca265",
     "outputs": [
       "win32-x64/process_monitor.exe"
     ]

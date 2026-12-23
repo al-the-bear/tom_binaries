@@ -41,3 +41,7 @@ tom/*/*.new
 
 # Bytecode of the schemas publish step and its tests.
 schemas/__pycache__/
+
+# Tools installed once per host beside the binaries (buildkit :check markdown.lint:
+# markdownlint-cli2 at its pinned version, by npm on first use).
+npm/

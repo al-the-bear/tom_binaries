@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/devops/tom_md2pdf",
-  "buildkit": "1.71.0",
-  "fingerprint": "c370e331c5702c10fbe084946f20b4c5b27c131650f17d014ce7287a0682da6c",
-  "builtAt": "2026-12-23T06:11:44.323075Z",
-  "size": 10587712,
-  "sha256": "52421f58899b8f3617fce6fdc8da3e67dd612812dfb49e79ed54a190038eea99"
+  "buildkit": "1.84.0",
+  "fingerprint": "385b84844a031a2110a11e8717bbb0f7f470d61a4c1afd92729801a47db123af",
+  "builtAt": "2026-12-24T19:18:42.169024Z",
+  "size": 10621584,
+  "sha256": "7d3434532b99509f05973c28e9eb7c7c69e7b9aa4f68bf0b486d1ef9d3935e0b"
 }

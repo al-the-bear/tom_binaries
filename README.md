@@ -2,17 +2,52 @@
 
 Latest version: `dev`
 
+## Setting up a new host
+
+Two steps typed by hand, nothing before them needs a script, Python or Dart:
+
+1. Clone this repository (a shallow clone is enough to run the tools):
+
+   ```sh
+   git clone --depth 1 https://github.com/al-the-bear/tom_binaries.git
+   ```
+
+2. Run its platform folder's buildkit with the root's (or a workspace's)
+   repository and the folder the tree goes into:
+
+   ```sh
+   tom_binaries/tom/<platform>/buildkit :ws-install <url> <target>
+   ```
+
+   On Windows: `tom_binaries\tom\win32-x64\buildkit.exe :ws-install <url> <target>`.
+
+`:ws-install` checks its prerequisites first (git with a user name and e-mail,
+the URL readable with your key or token, the target empty or absent, the
+platform folder, disk space, on Windows the right to create symbolic links),
+then clones the root, the workspaces and every entry of `repos.yaml`, links
+this clone into the tree where its `repos.yaml` has a `tom_binaries` entry,
+sets up the `_ai` state, hooks, merge drivers and the skills' entry points, and
+writes `TOM_BINARY_PATH` and the platform folder on `PATH` (the top of
+`~/.zshenv` and `~/.bashrc`; on Windows the user environment). Run it again on
+the same tree to repair it: it never pulls. `buildkit help ws-install` has
+the options.
+
 ## Structure
+
+The fleet's three platforms, each built on its own host:
 
 ```text
 tom/
 ├── darwin-arm64/    # macOS Apple Silicon
-├── darwin-x64/      # macOS Intel
 ├── linux-x64/
-├── linux-arm64/
-├── linux-armhf/
 └── win32-x64/       # Windows (.exe)
 ```
+
+A platform folder is named `<os>-<arch>` with the os `darwin`, `linux` or
+`win32`: the Windows folder is `win32-x64`. The older `*_pull_executables`
+scripts at the top level (among them `windows-x64_*.ps1`, named before the
+folders were) are replaced by `buildkit :skill-pull-binaries` and
+`:ws-install`.
 
 Each platform folder holds the workspace's CLI binaries (dcli, buildkit, …)
 and the two binaries the VS Code extension carries:

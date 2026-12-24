@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/distributed/tom_dist_ledger_tool",
-  "buildkit": "1.71.0",
-  "fingerprint": "70612887d63e73d078625b7389c78800c02313f1f482771b64649b6d0b0d5c95",
-  "builtAt": "2026-12-23T06:46:17.696745Z",
-  "size": 8189440,
-  "sha256": "5ecd4bc7df727a822a668dfdfbb9757755c273947ed0f7de3e18c372b210d59c"
+  "buildkit": "1.83.0",
+  "fingerprint": "c86c6723e78926606dad96eacfd92c61eaaa7dd1dedf4bb9d344650b1e2d1647",
+  "builtAt": "2026-12-24T19:44:58.289280Z",
+  "size": 8229376,
+  "sha256": "74efbd18aae64aa27ba74dfa0a592c70bcce0fff88eea9af56186f33a2cc229d"
 }

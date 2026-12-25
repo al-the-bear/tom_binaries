@@ -1,8 +1,9 @@
 {
   "compiler": {
-    "fingerprint": "a5293af956b2c68eddc0fdc16f5f92eb27f5e8545120cffc9d61d45686e0586e",
+    "fingerprint": "2c7255ea30705306f25a84c8b6ccbf53f9eedb84d681e14e0b0a85d230314ef1",
     "outputs": [
-      "darwin-arm64/d4rtgen"
+      "darwin-arm64/d4rtgen",
+      "linux-x64/d4rtgen"
     ]
   }
 }

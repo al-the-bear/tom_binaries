@@ -2,11 +2,11 @@
   "format": "validate-codespecs-build",
   "formatVersion": 1,
   "platform": "darwin-arm64",
-  "builtAt": "2026-12-25T09:17:51.335Z",
-  "sourceHash": "f5ad92c194032c0001dea3aeab7a7e082c3b53b660e03498f879969ebb9a558a",
+  "builtAt": "2026-12-25T15:37:22.727Z",
+  "sourceHash": "be68a2faa4ddd6ba04579943fda137452307a1ca16ac3b01ad12fbf6707cdd90",
   "sourceFiles": 440,
   "clitool": {
-    "head": "0389a19f71c1e89623735d6a8b584dd7eaf2c201",
+    "head": "441be930306dd18bf861f25ce4e7b4f4f8d6ae57",
     "dirty": true
   }
 }

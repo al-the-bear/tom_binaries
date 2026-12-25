@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/d4rt/tom_d4rt_dcli",
   "buildkit": "1.89.0",
-  "fingerprint": "4e41b2672a2ccef9f6b7b698fbeb2f7ac25f07eed913d5ba6f061daea9133446",
-  "builtAt": "2026-12-25T05:01:05.530914Z",
+  "fingerprint": "ca6c40dde9a3527a4abf0ac19f48d8d1ffb3438facef4503547291dfb548f843",
+  "builtAt": "2026-12-25T05:11:20.686295Z",
   "size": 22816256,
-  "sha256": "6822927e6b94e8dfe0a87b7c5d150795eba89c2e7de750d69af7a292aa955692"
+  "sha256": "0b8781a6796eccb920ec685afe89ed57efa8904623a0bde2076c71f67700e324"
 }

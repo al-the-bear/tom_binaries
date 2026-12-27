@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/distributed/tom_process_monitor_tool",
   "buildkit": "1.98.0",
-  "fingerprint": "8e5bb495e2987fc9ee627721d9079c0116f376cea81f57049f5dc7dffe9b83b2",
-  "builtAt": "2026-12-27T14:42:37.980731Z",
+  "fingerprint": "1eef597c94407f80dac08c20eee476b2f6b3189e61e3b7845f4b4749818c5c70",
+  "builtAt": "2026-12-27T18:34:35.622809Z",
   "size": 9026168,
   "sha256": "87a16771ad00601589fd69faa067b4b31fae91742e6068f18f1f787b9181ed52"
 }

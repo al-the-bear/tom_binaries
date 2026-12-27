@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/basics/tom_build_base",
   "buildkit": "1.98.0",
-  "fingerprint": "07452ad3b2235e51620c3cd8b5e2c9403cf70e9bb230fd3688f2110898275f1b",
-  "builtAt": "2026-12-27T14:41:40.989312Z",
+  "fingerprint": "c5bf29ee207ccc2335bede35e03ae3f0fd75730701c1cde190707a75175fbd80",
+  "builtAt": "2026-12-27T18:33:37.320902Z",
   "size": 8527272,
   "sha256": "9f1b34f36ce600ae0e9d9d102b11d15c1f0bf15947acdedc4e29d4dacadb5b35"
 }

@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/devops/tom_test_kit",
   "buildkit": "1.97.0",
-  "fingerprint": "b0a8039475d799df055788dc65e1694bc2ae9eb3548040343e9f6d3020642964",
-  "builtAt": "2026-12-27T10:31:06.296104Z",
-  "size": 22611392,
-  "sha256": "370eed373650ced57747d1dc8599cefa487fd3a29847923aa8a2b63f2fd57631"
+  "fingerprint": "254f9a3314ed2636483779d88bbb238b161d74215187465671c5edc8b59e126f",
+  "builtAt": "2026-12-27T10:58:51.470210Z",
+  "size": 22628056,
+  "sha256": "d5acdccd3283a36c439befc7a524bef5e7f4e86df80818a2002cd13c39cff74d"
 }

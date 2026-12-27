@@ -1,9 +1,8 @@
 {
   "compiler": {
-    "fingerprint": "da177544332f016cfd3e1a583c5c747fce57222f1e0dd447b284098ea0bd15bc",
+    "fingerprint": "7007e09f9f3c735f24cea6a0630825de902a500b0026b81d62477aa69efbab56",
     "outputs": [
-      "darwin-arm64/dclie",
-      "linux-x64/dclie"
+      "darwin-arm64/dclie"
     ]
   }
 }

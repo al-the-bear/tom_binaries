@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "3a5100bd581f7edde2052979c58b701fe4a054c25712d6fd62228255d8913b10",
+    "fingerprint": "416ea76cc942c2f1ae672a2eaced145c8e41227d6bf6388f2aab359b5bb3b795",
     "outputs": [
       "linux-x64/ledger_server"
     ]

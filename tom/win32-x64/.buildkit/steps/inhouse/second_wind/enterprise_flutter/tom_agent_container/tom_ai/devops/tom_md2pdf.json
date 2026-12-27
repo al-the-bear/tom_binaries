@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "2c555973e321e8b4bc560c65ce4e8c35f620572ac2b7076a22573a0b02dc81cc",
+    "fingerprint": "b14f59dfbce85098a7bd67a187477f79cead18e86e3353ec9d078af280ad5dcd",
     "outputs": [
       "win32-x64/md2pdf.exe"
     ]

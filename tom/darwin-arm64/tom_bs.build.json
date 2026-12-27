@@ -2,12 +2,12 @@
   "format": "tom-bs-build",
   "formatVersion": 1,
   "platform": "darwin-arm64",
-  "builtAt": "2026-12-27T12:59:21.719Z",
-  "publishedAt": "2026-12-27T13:04:46.029Z",
+  "builtAt": "2026-12-27T14:03:08.581Z",
+  "publishedAt": "2026-12-27T14:06:08.250Z",
   "version": "1.0.0",
   "build": 69,
-  "commit": "c3217d4d",
-  "versionerTime": "2026-12-27T12:59:21.719952Z",
+  "commit": "0d856830",
+  "versionerTime": "2026-12-27T14:03:08.581178Z",
   "dart": "3.14.3",
   "bridgeSourceHash": "6663780526225ac1c2c19040590051cf8b2a9cdba78477726fa6328b5e9a01ec"
 }

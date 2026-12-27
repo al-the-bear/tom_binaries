@@ -1,9 +1,8 @@
 {
   "compiler": {
-    "fingerprint": "1347fadf9825ec005171de789df1436e5a3668cefd2e44a1841a61e8352e5ae4",
+    "fingerprint": "6701694ec9adca303501f2328f074a7d2cde33f154435f32fb2097474842cc23",
     "outputs": [
-      "darwin-arm64/testkit",
-      "linux-x64/testkit"
+      "darwin-arm64/testkit"
     ]
   }
 }

@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/devops/tom_test_kit",
-  "buildkit": "1.98.0",
-  "fingerprint": "a04075d45cd320fc1a508292eb122da5fd6f58bc241731ff3b0166b353b5d0e7",
-  "builtAt": "2026-12-27T18:40:48.789458Z",
-  "size": 22268928,
-  "sha256": "6253fbc7d4677028558e51bc6728e390d3e2dd5b6a219c9b4b9c8d943b23e7fa"
+  "buildkit": "1.103.0",
+  "fingerprint": "39b4d8f5854a9976ae751185578663b162c3b21f74d1e4736cceb76760d9bb92",
+  "builtAt": "2026-12-28T04:44:31.725030Z",
+  "size": 22288896,
+  "sha256": "e3e4070a64bf4edf9a8bcf3b5a26c37ee5b1002e55e74d6ef4ed585061bb5ab1"
 }

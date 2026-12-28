@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/core/tom_resource_kit",
   "buildkit": "1.100.0",
-  "fingerprint": "8dfdb6cc15d5ee91ab8081134976052f6feec697d03665312384e20680b3d083",
-  "builtAt": "2026-12-27T19:43:55.304729Z",
+  "fingerprint": "69edf139dc8d10120d78118adb21a52b46fd622475c5d89fa51760beb859d8d4",
+  "builtAt": "2026-12-28T00:25:12.616720Z",
   "size": 9829024,
-  "sha256": "f072e52aff5a3545e53c5c9025eba0afdbd025d2683014538222d2be765dd545"
+  "sha256": "d025af76b42e66295c8329c9b8fc3b0420cff941a423ff0921d018fb2b75e16b"
 }

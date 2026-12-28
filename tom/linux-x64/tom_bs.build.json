@@ -2,12 +2,12 @@
   "format": "tom-bs-build",
   "formatVersion": 1,
   "platform": "linux-x64",
-  "builtAt": "2026-12-11T13:06:51.976Z",
-  "publishedAt": "2026-12-11T13:08:59.948Z",
+  "builtAt": "2026-12-28T08:28:53.527Z",
+  "publishedAt": "2026-12-28T08:31:19.391Z",
   "version": "1.0.0",
-  "build": 62,
-  "commit": "0fbfc54e",
-  "versionerTime": "2026-12-11T13:06:51.976703Z",
-  "dart": "3.13.7",
-  "bridgeSourceHash": "b1c72f0a100f5acc17167cb9d91373832ed5beadf557933e66692a122c9170cf"
+  "build": 70,
+  "commit": "7c083b94",
+  "versionerTime": "2026-12-28T08:28:53.527185Z",
+  "dart": "3.14.3",
+  "bridgeSourceHash": "6663780526225ac1c2c19040590051cf8b2a9cdba78477726fa6328b5e9a01ec"
 }

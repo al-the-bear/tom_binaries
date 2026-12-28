@@ -2,9 +2,9 @@
   "format": "buildkit-output",
   "formatVersion": 1,
   "project": "tom_ai/vscode/tom_vscode_bridge",
-  "buildkit": "1.98.0",
-  "fingerprint": "b38c759b5bffe6f3356849f6f11840b27d21c752ea09e148692b1a241eb10da2",
-  "builtAt": "2026-12-27T18:37:25.116361Z",
-  "size": 22401816,
-  "sha256": "644bf71a027596c37491087cee2381a85d41abad92b41cc898e3635df24ba474"
+  "buildkit": "1.103.0",
+  "fingerprint": "9452c227eb87da8189d0ed0ecab6b373586acd0ce31dc99b5149475c95b2dc5f",
+  "builtAt": "2026-12-28T04:40:12.600696Z",
+  "size": 22405568,
+  "sha256": "fe2f062f1adaf8c9fd0fa1b036fe1f6a641a3a4d4dee4aca2522702e6fea0ae3"
 }

@@ -1,9 +1,8 @@
 {
   "compiler": {
-    "fingerprint": "396a9c10a817159053eb503f544a5ea042778873f1f6ee70764ea3af8dcbe7a6",
+    "fingerprint": "1abf29ec8b0317d7ceef030fb8b4bbe7a4a288b0949ab75e3497825e1b16f4a1",
     "outputs": [
-      "darwin-arm64/dcli",
-      "linux-x64/dcli"
+      "darwin-arm64/dcli"
     ]
   }
 }

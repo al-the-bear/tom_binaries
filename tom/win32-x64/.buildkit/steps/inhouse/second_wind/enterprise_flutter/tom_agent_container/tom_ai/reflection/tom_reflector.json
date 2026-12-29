@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "528c6a30c14efd9b97d9b114dde2c2c8a879e43911461d9486ba8aab58ed1d4d",
+    "fingerprint": "c5f7269b09de23a83468a3b095a0b59678209a5085997f542b1997455a49dbdd",
     "outputs": [
       "win32-x64/reflector.exe",
       "win32-x64/reflection_analyzer.exe"

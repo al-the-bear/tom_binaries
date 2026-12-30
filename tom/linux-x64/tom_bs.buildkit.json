@@ -3,8 +3,8 @@
   "formatVersion": 1,
   "project": "tom_ai/vscode/tom_vscode_bridge",
   "buildkit": "1.117.0",
-  "fingerprint": "d79756c7d5becb7edeb27d963f540f8ff0229140f9cc69592a75817d0c213bfc",
-  "builtAt": "2026-12-30T17:55:43.034971Z",
+  "fingerprint": "e5a358ac08bda1e1c80017b7cbe7c9d0bbb9e5601566eea393839beecb5cabd8",
+  "builtAt": "2026-12-30T19:42:20.103399Z",
   "size": 22512352,
   "sha256": "b342265514868025d8c50cd94b49868c9e493c9e3111fbefb01aaf0f9fae990d"
 }

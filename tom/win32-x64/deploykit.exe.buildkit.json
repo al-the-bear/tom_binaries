@@ -1,0 +1,10 @@
+{
+  "format": "buildkit-output",
+  "formatVersion": 1,
+  "project": "tom_ai/deploy/deploykit",
+  "buildkit": "1.122.2",
+  "fingerprint": "aee36706687f05c3a02d580328be7a65df3ad3a2d1842dec07e0b905097cb64d",
+  "builtAt": "2027-01-01T23:07:15.720792Z",
+  "size": 8014848,
+  "sha256": "1408a7ffc1b128166866e17ff5aea814cca2ca42c1427fac83910c053531ed45"
+}

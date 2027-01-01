@@ -1,6 +1,6 @@
 {
   "compiler": {
-    "fingerprint": "9b808d4e98d1164d3bc57bbb9201309d603ce1760eb9e30dea371ed1a94f756e",
+    "fingerprint": "30c03370f90ea2bab8775204c3576ccd87c666d21c4f8353aa5384f38b881ffb",
     "outputs": [
       "win32-x64/ledger_server.exe"
     ]

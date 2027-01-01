@@ -1,0 +1,8 @@
+{
+  "compiler": {
+    "fingerprint": "025a923f32dcdab97a6bbcb87258fc108df5f9fb8796e45a43155ae549ec25ea",
+    "outputs": [
+      "linux-x64/deploykit"
+    ]
+  }
+}

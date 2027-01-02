@@ -10,7 +10,7 @@
   "$defs": {
     "entry": {
       "description": "One dependency change: a todo of the todo schema (every todo key as it defines it, nothing else) with the item type `dependency-change`, a `DEP-<n>` id and the specification's fields under `spec`.",
-      "$ref": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/todo/1.4/todo.schema.json#/$defs/todo",
+      "$ref": "https://raw.githubusercontent.com/al-the-bear/tom_binaries/main/schemas/todo/1.5/todo.schema.json#/$defs/todo",
       "required": ["id", "item_types", "title", "spec"],
       "properties": {
         "id": {
